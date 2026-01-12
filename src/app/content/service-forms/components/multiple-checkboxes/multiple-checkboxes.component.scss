@@ -1,0 +1,26 @@
+
+.check-box{
+height: 20px;
+width: 20px;
+position: relative;
+top: 0px;
+left: 0;
+margin-right: 0px;
+margin-right: 10px;
+border-radius: 0.35rem;
+border: 1px solid #08a69b;
+transition: 0.1s ease-in-out;
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Lateef&display=swap');
+
+.checkboxClass label{
+    font-style: normal;
+    font-family:"Bahij Halvetica";
+}
+
+small{
+    font-weight: 800;
+    font-size: 17px;
+}

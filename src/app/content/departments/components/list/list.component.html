@@ -1,0 +1,153 @@
+<app-breadcrum [items]="breadcrum" class="no-margin"></app-breadcrum>
+<app-page-header pre="Departments" [title]="title" [sub]="totalCount">
+<ng-container page-tools>
+        <ul class="nav" *ngIf="orgId" [hidden]="!_userService.hasRole('super_admin')" >
+          <li class="nav-item mr-2">
+            <a href="" class="btn btn-secondary btn-raised" [routerLink]="['../', 'add']">
+              <app-icon [icon]="icons.add" class="mr-1"></app-icon>
+              {{ "Add Department" | translate }}
+            </a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-round btn-secondary btn-raised" (click)="exportExcel()">
+              <app-icon [icon]="icons.excel" size="1x"></app-icon>
+            </button>
+          </li>
+        </ul>
+        <ul [hidden]="!(_userService.hasRole('admin') || _userService.can('/departments/create')) || _userService.hasRole('super_admin')" >
+          <li class="nav-item mr-2">
+            <a   class="btn btn-secondary btn-raised" (click)="navigateToAddDepartment()">
+              <app-icon [icon]="icons.add" class="mr-1"></app-icon>
+              {{ "Add Department" | translate }}
+            </a>
+            &nbsp;
+            <button class="btn btn-round btn-secondary btn-raised" (click)="exportExcel()">
+              <app-icon [icon]="icons.excel" size="1x"></app-icon>
+            </button>
+          </li>
+        </ul>
+      </ng-container>
+</app-page-header>
+<div class="container-fluid">
+    <div class="card shadow-z-1">
+        <div class="card-header card-bordered pb-3" *ngIf="departments && departments.length; else loading">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                            <input
+                            type="text"
+                            style="padding:8px;margin:15px auto;text-align:center;"
+                            placeholder="Type to filter the name column..."
+                            (keyup)="search($event)"
+                            class="form-control"
+                            placeholder="{{'Search'| translate}} " 
+                            name="name"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <ng-container *ngIf="departments && departments.length; else loading">
+                <ngx-datatable class="ngx-datatable responsive {{ tableStyles }}"
+                    [class.table]="currentStyle !== 'listview'" [rows]="departments" [messages]="{
+            emptyMessage: 'No Data' | translate,
+            totalMessage: 'Total' | translate,
+            selectedMessage: false
+          }" [columnMode]="ColumnMode.force" headerHeight="auto" [rowHeight]="auto" [rowClass]="getRowClass"
+                    footerHeight="auto" [limit]="10">
+                    
+                    <!-- Column Definitions -->
+                    <ngx-datatable-column name="#" [sortable]="false" [resizeable]="false" [width]="20">
+                        <ng-template let-value="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="{{ 'Name' | translate }}" [sortable]="false" [width]="80">
+                        <ng-template let-value="row" ngx-datatable-cell-template>
+                            <span>{{
+                                _translate.currentLang === "en"
+                                ? value.english_name
+                                : _translate.currentLang === "ps"
+                                ? value.pashto_name
+                                : value.dari_name
+                                }}</span>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="{{ 'Contact number' | translate }}" [sortable]="false">
+                        <ng-template let-value="row" ngx-datatable-cell-template>
+                            <span class="text-capitalize">
+                                {{ value.contact_no }}
+                            </span>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="{{ 'Email' | translate }}" [sortable]="false">
+                        <ng-template let-value="row" ngx-datatable-cell-template>
+                            <span class="text-capitalize">
+                                {{ value.email }}
+                            </span>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="{{ 'Postal code' | translate }}" [sortable]="false">
+                        <ng-template let-value="row" ngx-datatable-cell-template>
+                            <span>{{ value.postcode }}</span>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="{{ 'City' | translate }}" [sortable]="false">
+                        <ng-template let-value="row" ngx-datatable-cell-template>
+                            <span>{{ value.city }}</span>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="{{ 'Created on' | translate }}" [sortable]="false">
+                        <ng-template let-value="row" ngx-datatable-cell-template>
+                            <span class="text-capitalize">
+                                {{ value.created_at | date }}
+                            </span>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <!-- Actions Column -->
+                    <ngx-datatable-column name="{{ 'Actions' | translate }}" [sortable]="false" [canAutoResize]="false"
+                        [draggable]="false" [resizeable]="false" cellClass="text-center" headerClass="text-center">
+                        <ng-template let-val="row" ngx-datatable-cell-template>
+                            <div class="justify-content-end">
+                                <a class="btn btn-outline-info btn-raised btn-sm btn-icon round mr-1 mb-0"
+                                    [hidden]="!_userService.can('services')"
+                                    title="{{'Service list' |translate}}" [routerLink]="['/services', val.id, 'list']"
+                                    style="min-width: 30px">
+                                    <app-icon [icon]="icons.listUl" size="sm"></app-icon>
+                                </a>
+                                <a class="btn btn-outline-secondary btn-raised btn-sm btn-icon round mr-1 mb-0"
+                                    title="{{'Edit department' |translate}}" [routerLink]="[
+                                        '/departments',
+                                        val.organization_id,
+                                        'edit',
+                                        val.id
+                                    ]" style="min-width: 30px"
+                                    [hidden]="!_userService.can('/departments/update')"
+                                    >
+                                    <app-icon [icon]="icons.edit" size="sm"></app-icon>
+                                </a>
+                                <button class="btn btn-outline-danger btn-raised btn-sm btn-icon round mr-1 mb-0"
+                                    title="{{'Delete department' |translate}}" (click)="deleteConfirmText(val.id)"
+                                    style="min-width: 30px"
+                                    [hidden]="!_userService.can('/departments/delete')"
+                                    >
+                                    <app-icon [icon]="icons.delete" size="sm"></app-icon>
+                                </button>
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </ng-container>
+
+            <ng-template #loading>
+                <app-loader [template]="'table'" [isLoading]="isLoading" [count]="3"></app-loader>
+            </ng-template>
+        </div>
+    </div>
+</div>

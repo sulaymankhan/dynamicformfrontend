@@ -1,0 +1,180 @@
+<app-breadcrum [items]="breadcrum" class="no-margin"></app-breadcrum>
+<app-page-header pre="Forms" [title]="title" [sub]="totalCount">
+  <ng-container page-tools>
+    <ul class="nav">
+      <li class="nav-item mr-2" *ngIf="serId">
+        <a class="btn btn-secondary btn-raised" (click)="openAddFormModal()">
+          <app-icon [icon]="icons.add" class="mr-1"></app-icon>
+          {{ "Add Form" | translate }}
+        </a>
+      </li>
+    </ul>
+  </ng-container>
+</app-page-header>
+<div class="container-fluid">
+  <div class="card shadow-z-1">
+    <div
+      *ngIf="forms && forms.length; else loading"
+      class="card-header card-bordered pb-3"
+    >
+      <div class="row">
+        <div class="col-md-12">
+          <div class="form-group">
+            <input type="text" style="padding:8px;;margin:15px auto;text-align:center;" placeholder="Type to filter the name column..."
+              (keyup)="search($event)" class="form-control" placeholder="{{'Search'| translate}} " name="name" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <ng-container *ngIf="forms && forms.length; else loading">
+        <ngx-datatable
+          class="ngx-datatable responsive {{ tableStyles }}"
+          [class.table]="currentStyle !== 'listview'"
+          [rows]="forms"
+          [messages]="{
+            emptyMessage: 'No Data' | translate,
+            totalMessage: 'Total' | translate,
+            selectedMessage: false
+          }"
+          [columnMode]="ColumnMode.force"
+          headerHeight="auto"
+          [rowHeight]="auto"
+          [rowClass]="getRowClass"
+          footerHeight="auto"
+          [limit]="10"
+        >
+          <!-- Column Definitions -->
+
+          <ngx-datatable-column
+            name="#"
+            [sortable]="false"
+            [resizeable]="false"
+            [width]="20"
+          >
+            <ng-template
+              let-value="row"
+              let-rowIndex="rowIndex"
+              ngx-datatable-cell-template
+            >
+              {{ rowIndex + 1 }}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column
+            name="{{ 'Form Name' | translate }}"
+            [sortable]="false"
+            [width]="50"
+          >
+            <ng-template let-value="row" ngx-datatable-cell-template>
+              <span>{{
+                _translate.currentLang == "en"
+                  ? value.pashto_name
+                  : _translate.currentLang == "ps"
+                  ? value.pashto_name
+                  : value.dari_name
+              }}</span>
+            </ng-template>
+          </ngx-datatable-column>
+          <!-- 
+                    <ngx-datatable-column name="{{ 'Name Dari' | translate }}" [sortable]="false" [width]="50">
+                        <ng-template let-value="row" ngx-datatable-cell-template>
+                            <span>{{ value.dari_name }}</span>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="{{ 'Name English' | translate }}" [sortable]="false" [width]="50">
+                        <ng-template let-value="row" ngx-datatable-cell-template>
+                            <span>{{ value.english_name }}</span>
+                        </ng-template>
+                    </ngx-datatable-column> -->
+
+          <ngx-datatable-column
+            name="{{ 'Created on' | translate }}"
+            [sortable]="false"
+            [width]="30"
+          >
+            <ng-template let-value="row" ngx-datatable-cell-template>
+              <span class="text-capitalize">
+                {{ value.created_at | date }}
+              </span>
+            </ng-template>
+          </ngx-datatable-column>
+          <!-- Actions Column -->
+          <ngx-datatable-column
+            name="{{ 'Actions' | translate }}"
+            [sortable]="false"
+            [width]="200"
+            [canAutoResize]="false"
+            [draggable]="false"
+            [resizeable]="false"
+            cellClass="text-center"
+            headerClass="text-center"
+          >
+            <ng-template let-val="row" ngx-datatable-cell-template>
+              <div class="justify-content-end">
+                <a
+                  class="btn btn-outline-info btn-raised btn-sm btn-icon round mr-1 mb-0"
+                  title="{{ 'Design form' | translate }}"
+                  (click)="setFormCode(val.code, val.id)"
+                  [routerLink]="['/forms', val.service_id, 'design', val.code]"
+                  style="min-width: 30px"
+                  [hidden]="!_userService.can('forms')"
+                >
+                  <app-icon [icon]="icons.design" size="sm"></app-icon>
+                </a>
+                <a
+                  class="btn btn-outline-secondary btn-raised btn-sm btn-icon round mr-1 mb-0"
+                  title="{{ 'View Form' | translate }}"
+                  (click)="setFormCode(val.code, val.id)"
+                  [routerLink]="['/public/forms/', 'formsubmit', val.code]" target="_blank"
+                  style="min-width: 30px"
+                  [hidden]="!_userService.can('/forms/show')"
+                >
+                  <app-icon [icon]="icons.view" size="sm"></app-icon>
+                </a>
+                <a
+                  class="btn btn-outline-secondary btn-raised btn-sm btn-icon round mr-1 mb-0"
+                  title="{{ 'Edit form Name' | translate }}"
+                  (click)="openEditFormModal(val)"
+                  style="min-width: 30px"
+                  [hidden]="!_userService.can('/forms/update')"
+                >
+                  <app-icon [icon]="icons.edit" size="sm"></app-icon>
+                </a>
+                <a
+                  class="btn btn-outline-secondary btn-raised btn-sm btn-icon round mr-1 mb-0"
+                  title="{{ 'Submmitted Applications' | translate }}"
+                  (click)="setFormCode(val.code, val.id)"
+                  [routerLink]="['/forms', 'applications', val.id]"
+                  [hidden]="!_userService.can('/applications/show')"
+                  style="min-width: 30px"
+                >
+                  <app-icon [icon]="icons.forms" size="sm"></app-icon>
+                </a>
+
+                <button
+                  class="btn btn-outline-danger btn-raised btn-sm btn-icon round mr-1 mb-0"
+                  title="{{ 'Delete form' | translate }}"
+                  (click)="deleteConfirmText(val.id)"
+                  style="min-width: 30px"
+                  [hidden]="!_userService.can('/forms/delete')"
+                  
+                >
+                  <app-icon [icon]="icons.delete" size="sm"></app-icon>
+                </button>
+              </div>
+            </ng-template>
+          </ngx-datatable-column>
+        </ngx-datatable>
+      </ng-container>
+      <ng-template #loading>
+        <app-loader
+          [template]="'table'"
+          [isLoading]="isLoading"
+          [count]="3"
+        ></app-loader>
+      </ng-template>
+    </div>
+  </div>
+</div>

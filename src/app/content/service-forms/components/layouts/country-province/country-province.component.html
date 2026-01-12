@@ -1,0 +1,168 @@
+<div class="row countryClass">
+  <!-- countries part -->
+
+  <div class="col-md-3">
+    <ng-select
+      [items]="countries"
+      class="text-capitalize"
+      bindValue="id"
+      [closeOnSelect]="true"
+      [(ngModel)]="defaultCountry"
+      [searchable]="true"
+      (change)="changeCountry($event)"
+      placeholder="{{
+        _translate.currentLang == 'en'
+          ? 'Country'
+          : _translate.currentLang == 'ps'
+          ? 'هیواد'
+          : 'کشور'
+      }}"
+    >
+      <ng-template ng-label-tmp let-item="item">
+        {{
+          _translate.currentLang == "en"
+            ? item.label_en
+            : _translate.currentLang == "ps"
+            ? item.label_ps
+            : item.label_fa
+        }}
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item">
+        {{
+          _translate.currentLang == "en"
+            ? item.label_en
+            : _translate.currentLang == "ps"
+            ? item.label_ps
+            : item.label_fa
+        }}
+      </ng-template>
+    </ng-select>
+    <small
+      class="text-danger"
+      *ngIf="isRequired && countryRequired && touchedCountryFlag"
+    >
+      Country is required
+    </small>
+  </div>
+
+  <!-- province part -->
+  <div class="col-md-3">
+    <input
+      *ngIf="!dropDownFlag"
+      type="text"
+      class="form-control"
+      [(ngModel)]="selectedProvince"
+      (input)="changeProvince($event.target.value)"
+      placeholder="{{
+        _translate.currentLang == 'en'
+          ? 'Province'
+          : _translate.currentLang == 'ps'
+          ? 'ولایت'
+          : 'ولایت'
+      }}"
+    />
+
+    <ng-select
+      *ngIf="dropDownFlag"
+      [items]="provinces"
+      class="text-capitalize"
+      (change)="changeProvince($event)"
+      [searchable]="true"
+      [(ngModel)]="selectedProvince"
+      placeholder="{{
+        _translate.currentLang == 'en'
+          ? 'Province'
+          : _translate.currentLang == 'ps'
+          ? 'ولایت'
+          : 'ولایت'
+      }}"
+    >
+      <ng-template ng-label-tmp let-item="item">
+        {{ item }}
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item">
+        {{ item }}
+      </ng-template>
+    </ng-select>
+
+    <small
+      class="text-danger"
+      *ngIf="isRequired && provinceRequired && touchedProvinceFlag"
+    >
+      Province is required
+    </small>
+  </div>
+
+  <!-- districts part -->
+  <div class="col-md-3">
+    <input
+      *ngIf="!dropDownFlag"
+      type="text"
+      class="form-control"
+      [(ngModel)]="selectedDistrict"
+      (input)="changeDistrict($event.target.value)"
+      placeholder="{{
+        _translate.currentLang == 'en'
+          ? 'District'
+          : _translate.currentLang == 'ps'
+          ? 'ولسوالی'
+          : 'ولسوالی'
+      }}"
+    />
+
+    <ng-select
+      *ngIf="dropDownFlag"
+      [items]="districts"
+      class="text-capitalize"
+      [(ngModel)]="selectedDistrict"
+      [searchable]="true"
+      (change)="changeDistrict($event)"
+      placeholder="{{
+        _translate.currentLang == 'en'
+          ? 'Districts'
+          : _translate.currentLang == 'ps'
+          ? 'ولسوالی'
+          : 'ولسوالی'
+      }}"
+    >
+      <ng-template ng-label-tmp let-item="item">
+        {{ item }}
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item">
+        {{ item }}
+      </ng-template>
+    </ng-select>
+
+    <small
+      class="text-danger"
+      *ngIf="isRequired && districtRequired && touchedDistrictFlag"
+    >
+      District is required
+    </small>
+  </div>
+
+  <!-- Village part -->
+  <div class="col-md-3">
+    <input
+      *ngIf="dropDownFlag"
+      type="text"
+      class="form-control"
+      [(ngModel)]="selectedVillage"
+      (input)="changeVillage($event.target.value)"
+      placeholder="{{
+        _translate.currentLang == 'en'
+          ? 'village'
+          : _translate.currentLang == 'ps'
+          ? 'کلی'
+          : 'قریه'
+      }}"
+    />
+
+    <small
+      class="text-danger"
+      *ngIf="isRequired && villageRequired && touchedVillageFlag"
+    >
+      Village is required
+    </small>
+  </div>
+</div>

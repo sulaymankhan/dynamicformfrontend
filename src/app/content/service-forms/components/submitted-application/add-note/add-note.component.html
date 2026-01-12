@@ -1,0 +1,18 @@
+<section id="horizontal-form-layouts"  dir="{{getDirection}}">
+    <div class="row text-left">
+        <div class="col-md-12">
+            <div class="card shadow-z-1 m-0">
+                <div class="card-header card-bordered pb-3">
+                    <div class="card-header card-bordered pb-3">
+                        {{'Note description' | translate}}
+                    </div>
+                  </div>
+                
+                <div class="card-content">
+                    <app-note-form [formMode]="'create'" (result)="addNote($event)" [isSubmitting]="isSubmitting" [formValue]="form">
+                    </app-note-form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

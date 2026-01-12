@@ -1,0 +1,24 @@
+
+<section id="horizontal-form-layouts"  dir="{{getDirection}}">
+  <div class="row text-left">
+    <div class="col-md-12">
+      <div class="card shadow-z-1 m-0">
+        <div class="card-header card-bordered pb-3">
+          <div class="card-header card-bordered pb-3">
+            {{ "Service Info" | translate }}
+          </div>
+        </div>
+        
+        <div class="card-content">
+          <app-service-form
+            *ngIf="service"
+            [formMode]="'edit'"
+            (result)="updateService($event)"
+            [formValue]="service"
+            [isSubmitting]="isSubmitting"
+          ></app-service-form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

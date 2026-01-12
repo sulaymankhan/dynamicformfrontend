@@ -1,0 +1,191 @@
+<!--Login Page Starts-->
+<section id="login" class="full-height-vh" dir="{{direction}}">
+    <!-- <app-header></app-header> -->
+
+   <div id="navbardiv">
+    <nav id="navbar" class="navbar navbar-light bg-primary justify-content-between shadow p-3 mb-5 bg-white rounded">
+      <div class="nav-container foat-left ml-4">
+        <div class="collapse navbar-collapse" id="navbarSupportedContent" [ngbCollapse]="isCollapsed">
+          <ul class="navbar-nav navbar-right navigation">
+              <li class="nav-item" ngbDropdown [placement]="placement">
+                 <button class="btn btn-info btn-lg"> 
+                   <a class="nav-link position-relative font-weight-bolder" id="dropdownBasic3" ngbDropdownToggle>
+                  <img [src]="selectedLanguage.flagUrl" width="80px" alt="English" class="langimg" />
+                  <span class="text-white font-weight-bolder">{{ selectedLanguage.lang }}</span>
+                </a>
+              </button>
+                  <div ngbDropdownMenu aria-labelledby="dropdownBasic3" class="text-left">
+                    <a class="dropdown-item py-1 lang font-weight-bolder" href="javascript:;" *ngFor="let lang of languages" (click)="changeLanguage(lang)">
+                      <img [src]="lang.flagUrl" alt="English" width="80px" class="langimg" />
+                      <span class="text-primary font-weight-bolder">{{ lang.lang }}</span>
+                  </a>
+                      <div class="dropdown-divider"></div>    
+                  </div>
+              </li>
+          </ul>
+      </div>
+    </div>
+        <div>
+          <div></div>
+          <div class="pr-3">
+            <img src="../../../assets/img/logos/logo.png" 
+            class="img-fluid nsia-vertical-img logo-class"
+                      width="400"
+                      height="50"alt="PUBLIC SERVICES">
+          </div>
+        </div>
+      </nav>
+   </div>
+      
+    <div class="container-fluid" style="margin-top: 130px;">
+      <div class="row m-0">
+        <div class="col-12 d-flex align-items-center justify-content-center padding-0">
+          <div class="card">
+            <div class="card-header text-center">
+              <h3>{{ "Welcome to public services portal" | translate }}</h3>
+            </div>
+            <hr>
+            <div class="card-content">
+              <div class="card-body public-img">
+                <form [formGroup]="form">
+                <div class="row m-0">
+                  <div
+                    class="col-lg-4 d-lg-block text-center align-middle"
+                    
+                  >
+                    <img
+                      src="../../../assets/img/logos/mofa.png"
+                      alt="MoFA"
+                      class="img-fluid nsia-vertical-img innerLogo"
+                      width="400"
+                      height="230"
+                    />
+                   
+                  </div>
+                  
+                  <div class="col-lg-4  bg-white px-4 pt-3">
+                    <fieldset class="form-group">
+                      <label for="organization">{{ "Organization" | translate }}</label>
+                      <ng-select 
+                      class="drops"
+                      [multiple]="false" 
+                      [closeOnSelect]="true" 
+                      bindValue="value" 
+                      placeholder="
+                          {{'Select Organization'|translate}}
+                        "  
+                        (change)="changeOrg($event)"
+                      formControlName="organization">
+                                  <ng-option  class="drops" [value]="org.id" [disabled]="org.disabled" *ngFor="let org of orgs; let i = index">
+                                      {{getOrgName(org)}}
+                                  </ng-option>
+                      </ng-select>
+                    </fieldset>
+                    <fieldset class="form-group">
+                        <label for="departments">{{ "Departments" | translate }}</label>
+                        <ng-select 
+                        class="drops" 
+                        [multiple]="false" 
+                        [closeOnSelect]="true" 
+                        bindValue="value" 
+                        placeholder="
+                            {{'Select Department'|translate}}
+                          " 
+                        (change)="changeDep($event)"
+                        formControlName="department">
+                                    <ng-option  class="drops" [hidden]="!deps" [value]="dep.id" [disabled]="dep.disabled"  *ngFor="let dep of deps; let i = index">
+                                        {{getDepName(dep)}}
+                                    </ng-option>
+                        </ng-select>
+                      </fieldset>
+                      <fieldset class="form-group">
+                        <label for="Forms">{{ "Forms" | translate }}</label>
+                        <ng-select  
+                        class="drops"
+                        [multiple]="false" 
+                        [closeOnSelect]="true" 
+                        bindValue="value" 
+                        placeholder="
+                           {{'Select Form'|translate}}
+                          " 
+                        (change)="changeForm($event)"
+                        formControlName="form">
+                                    <ng-option  class="drops" [hidden]="!forms"  [value]="f.code" [disabled]="f.disabled" *ngFor="let f of forms;">
+                                      {{
+                                        _translate.currentLang == "en"
+                                        ? f?.english_name
+                                        : _translate.currentLang == "ps"
+                                        ? f?.pashto_name
+                                        : f?.dari_name
+                                       }}
+                                    </ng-option>
+                        </ng-select>
+                      </fieldset>
+                 
+                    <div class="fg-actions d-flex justify-content-between mt-2">
+                      <div class="login-btn"></div>
+                      <div class="recover-pass">
+                        <button
+                          class="btn btn-raised mr-1 shadow-z-2 btn-primary drops"
+                          type="submit" (click)="visitForm()"
+                        >
+                          {{ "Visit form" | translate }}
+                        </button>
+                      </div>
+                    </div>
+                    <hr>
+                  </div>
+                
+                  
+                  <div class="col-lg-4  bg-white px-4 pt-3"
+                  style=" scroll-behavior: smooth; scrollbar-track-color:  aqua; overflow: scroll; max-height: 400px;">
+                    <ul class="list-group" >
+                      <li class="list-group-item font-weight-bolder text-center drops" *ngIf="copy && copy.length>0; else loading">{{copyFlagText|translate}}</li>
+                      <div *ngIf="copy && copy.length>0; else loading">
+                        <li class="list-group-item" *ngFor="let c of copy;" (click)="decider(copyFlag,c)"
+                      style="cursor: pointer;">
+
+                        <span *ngIf="copyFlag === 'org'" class="drops">
+                            {{getOrgName(c)}}
+                        </span>
+                        <span *ngIf="copyFlag === 'dep'" class="drops">
+                          {{getDepName(c)}}
+                      </span>
+                      <span *ngIf="copyFlag === 'form'" class="drops">
+                        {{
+                          _translate.currentLang == "en"
+                          ? c?.english_name
+                          : _translate.currentLang == "ps"
+                          ? c?.pashto_name
+                          : c?.dari_name
+                         }}
+                    </span>
+                        <!-- {{
+                          copyFlag === 'org'? getOrgName(c): 
+                          copyFlag === 'dep'?:getDepName(c):
+                          copyFlag === 'form'?:c.name:''
+                        }} -->
+                      </li>
+                     
+                      </div>
+                      <ng-template #loading>
+                        <!-- APP LOADER COMPONERENT HERE -->
+                        <app-loader [template]="'table'" [isLoading]="isLoading" [count]="4"></app-loader>
+                    </ng-template>
+                    </ul> 
+                  </div>
+                </div>
+              </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--Login Page Ends-->
+
+
+
+
+  

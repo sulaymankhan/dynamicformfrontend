@@ -1,0 +1,249 @@
+<div class="px-3">
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-body">
+      <div class="row ml-0 mr-0">
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="name">{{ "Name" | translate }}</span>
+            <input
+              type="text"
+              id="name"
+              class="form-control"
+              formControlName="name"
+              placeholder="{{ 'Name' | translate }}"
+              name="name"
+            />
+            <small
+              [hidden]="
+                form.controls.name.valid || form.controls.name.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Name is required" | translate }}
+            </small>
+            <small *ngIf="error" class="text-danger">
+              {{ error.errors.name }}
+            </small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="username">{{ "Username" | translate }}</span>
+            <input
+              type="text"
+              id="name_english"
+              class="form-control"
+              formControlName="username"
+              placeholder="{{ 'Username' | translate }}"
+              name="username"
+            />
+            <small
+              [hidden]="
+                form.controls.username.valid || form.controls.username.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Username is required" | translate }}
+            </small>
+            <small *ngIf="error" class="text-danger">
+              {{ error.errors.username }}
+            </small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="email">{{ "Email" | translate }}</span>
+            <input
+              type="text"
+              id="email"
+              class="form-control"
+              formControlName="{{ 'email' | translate }}"
+              placeholder="{{ 'Email' | translate }}"
+            />
+            <small
+              [hidden]="
+                form.controls.email.valid || form.controls.email.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Email is required" | translate }}
+            </small>
+            <small *ngIf="error" class="text-danger">
+              {{ error.errors.email }}
+            </small>
+          </div>
+        </div>
+      </div>
+      <div class="row ml-0 mr-0">
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span for="email">{{ "Password" | translate }}</span>
+            <input
+              type="password"
+              class="form-control"
+              [(ngModel)]="passLen"
+              formControlName="password"
+              placeholder="{{ 'Password' | translate }}"
+            />
+            <small
+              [hidden]="
+                form.controls.password.valid || form.controls.password.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Password is min(6) required" | translate }}
+            </small>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span for="confirmPassword"
+              >{{ "Confirm password" | translate }}</span
+            >
+            <input
+              type="password"
+              class="form-control"
+              [(ngModel)]="confLen"
+              formControlName="confirmPassword"
+              placeholder="{{ 'Confirm password' | translate }}"
+            />
+            <small
+              class="text-danger"
+              *ngIf="confLen != '' && passLen !== confLen"
+            >
+              {{ "password is not matching!" | translate }}
+            </small>
+            <small
+              *ngIf="
+                confLen == '' &&
+                !form.controls.confirmPassword.valid &&
+                !form.controls.confirmPassword.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Confirm password is required" | translate }}
+            </small>
+          </div>
+        </div>
+      </div>
+      <div class="row ml-0 mr-0">
+
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span for="organization"
+              >{{ "Select organization" | translate }}</span
+            >
+            <ng-select placeholder="{{ 'Select organization' | translate }}" 
+                  formControlName="organization_id"
+                  (change)="organizationChange($event)">
+                  <ng-option *ngFor="let organization of organizations" 
+                  [value]="organization.id" 
+                  [disabled]="organization.disabled">
+                    {{
+                    _translate.currentLang == "en"
+                    ? organization.english_name
+                    : _translate.currentLang == "ps"
+                    ? organization.pashto_name
+                    : organization.dari_name
+                    }}
+                  </ng-option>
+            </ng-select>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span for="organization"
+              >{{ "Select Department" | translate }}</span
+            >
+            <ng-select
+              [items]="departments"
+              bindLabel="pashto_name"
+              bindValue="id"
+              [multiple]="false"
+              placeholder="{{ 'Select Department' | translate }}"
+              formControlName="department_id"
+              >
+              <ng-option
+              [value]="id"
+              [disabled]="dep.disabled"
+              *ngFor="let dep of departments"
+              >
+              </ng-option>
+            </ng-select>
+          </div>
+        </div>
+     
+
+
+      </div>
+
+      <div class="row ml-0 mr-0">
+        <div class="col-md-12">
+            <div class="form-group mb-2">
+                <span for="roles">{{ "Roles" | translate }}</span>
+              <ng-select
+                [items]="roles"
+                bindLabel="name"
+                bindValue="name"
+                [multiple]="true"
+                placeholder="{{ 'Select roles' | translate }}"
+                formControlName="roles"
+                [(ngModel)]="selectedRoles"
+              >
+        
+              </ng-select>
+              <small
+              [hidden]="
+                form.controls.roles.valid || form.controls.roles.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Roles is required" | translate }}
+            </small>
+            </div>
+          </div>
+        <!-- <div class="col-md-12" >
+            <div class="form-group mb-2">
+              <span for="roles">{{ "Roles" | translate }}</span>
+              <div class="input-group mb-3">
+                <ng-select
+                  *ngIf="roleType == 'selectRole'"
+                  [items]="roles"
+                  bindLabel="name"
+                  bindValue="name"
+                  [multiple]="true"
+                  placeholder="{{ 'Select roles' | translate }}"
+                  formControlName="roles"
+                >
+                </ng-select>
+              </div>
+              <small
+                [hidden]="
+                  form.controls.roles.valid || form.controls.roles.untouched
+                "
+                class="text-danger"
+              >
+                {{ "Roles is required" | translate }}
+              </small>
+            </div>
+          </div> -->
+      </div>
+
+      <div class="form-actions right">
+        <button
+          type="submit"
+          class="btn btn-raised btn-primary"
+          [disabled]="form.invalid || !form.dirty || isSubmitting"
+        >
+          <app-icon
+            [icon]="formMode === 'create' ? icons.add : icons.edit"
+            class="mr-2"
+          >
+          </app-icon
+          >{{ getActionButtonText | translate }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

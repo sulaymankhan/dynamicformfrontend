@@ -1,0 +1,19 @@
+<div class="row" style="padding-top:10%;">
+    <div class="col-md-12 text-center">
+        <img src="/assets/img/logos/gov_transparent.png" style="max-height: 20vh">
+    </div>
+    <div class="col-md-12" style="text-align: center;">
+        <h1> !مهرباني وکړئ ژبه وټاکئ! / لطفاً زبان را انتخاب کنید</h1>
+        <div class="row mt-5">
+            <div class="col-md-3"></div>
+            
+            <div class="col-md-2" *ngFor="let l of _language._languages">
+                <button (click)="changeLanguage(l)" class="btn btn-primary btn-block">{{l.lang}}</button>
+            </div>
+            
+            <div class="col-md-3"></div>
+        </div>
+    </div>
+
+  
+</div>

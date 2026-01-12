@@ -1,0 +1,27 @@
+ <!-- file upload single  -->
+ <ng-container>
+    <div
+      [dropzone]="singleConfig"
+      class="dropzone dropzone-container"
+      message="Click or drag images here to upload"
+      (init)="onUploadInit($event)"
+      (error)="onUploadError($event)"
+      (success)="onUploadSuccess($event, 'single')"
+      (removedFile)="onRemove($event, 'single')"
+    >
+      <div class="dz-message needsclick">
+        <app-icon [icon]="icons.cloudUpload" size="5x"></app-icon>
+
+        <h3 class="dropzone-msg-title mt-4">
+          {{ "Drop attachment here or Click to upload" | translate }}
+        </h3>
+      </div>
+    </div>
+
+    <div class="row justify-content-md-center" *ngIf="uploadResult">
+        <span class="uploadResult">
+            {{uploadResult}}
+        </span>
+     </div>
+  </ng-container>
+ 

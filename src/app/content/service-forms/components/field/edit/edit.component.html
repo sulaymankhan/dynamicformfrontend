@@ -1,0 +1,24 @@
+<!-- Basic form layout section start -->
+<section id="horizontal-form-layouts" dir="{{getDirection}}">
+  <div class="row {{getDirection === 'ltr'? 'text-left':'text-right'}}">
+    <div class="col-md-12">
+      <div class="card shadow-z-1 m-0">
+        <div class="card-header card-bordered pb-3">
+          <h4 class="card-title" id="horz-layout-basic">
+            {{ "Form Info" | translate }}
+          </h4>
+        </div>
+        <div class="card-content">
+          <app-field-form
+            *ngIf="form"
+            [formMode]="'edit'"
+            [formId] = "formId"
+            (result)="updateField($event)"
+            [formValue]="form"
+            [isSubmitting]="isSubmitting"
+          ></app-field-form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

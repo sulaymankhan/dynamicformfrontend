@@ -1,0 +1,23 @@
+<!-- <app-breadcrum [items]="breadcrum" class="no-margin"></app-breadcrum> -->
+<section id="horizontal-form-layouts" dir="{{getDirection}}">
+  <div class="row {{getDirection === 'ltr'? 'text-left':'text-right'}}">
+    <div class="col-md-12">
+      <div class="card shadow-z-1 m-0">
+        <div class="card-header card-bordered pb-3">
+          <span class="card-title" id="horz-layout-basic">
+            {{ "Field Info" | translate }}
+          </span>
+        </div>
+        <div class="card-content">
+          <app-field-form
+            [formMode]="'create'"
+            [formId] = "formId"
+           
+            (result)="addField($event)"
+            [isSubmitting]="isSubmitting"
+          ></app-field-form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

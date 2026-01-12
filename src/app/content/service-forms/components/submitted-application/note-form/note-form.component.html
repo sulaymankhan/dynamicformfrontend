@@ -1,0 +1,37 @@
+<div class="modal-body">
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-body">
+            <h4 class="form-section p-1">
+                <app-icon [icon]="icons.notes" class="mr-2"></app-icon>
+              <span>
+                  {{'Note' | translate}}
+              </span>
+            </h4>
+            <div class="row ml-0 mr-0">
+                <div class="col-md-12">
+                    <div class="form-group mb-2">
+                        <span for="description">{{'Note' | translate}}</span>
+                        <textarea id="description" class="form-control" placeholder=" {{'Note description' | translate}}" formControlName="description" name="description" rows="6">
+                           
+                        </textarea>
+                        <small [hidden]="
+                form.controls.description.valid || form.controls.description.untouched
+              " class="text-danger">
+              {{'Note description is required' | translate}}
+            </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group text-right mt-4">
+            <button type="submit" class="btn btn-raised btn-primary" [disabled]="form.invalid || !form.dirty || isSubmitting">
+        <app-icon
+          [icon]="formMode === 'create' ? icons.add : icons.edit"
+          class="mr-2"
+        >
+        </app-icon
+        >{{ getActionButtonText | translate }}
+      </button>
+        </div>
+    </form>
+</div>

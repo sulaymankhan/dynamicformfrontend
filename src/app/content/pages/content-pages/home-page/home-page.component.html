@@ -1,0 +1,139 @@
+<!-- Navbar (Header) Starts -->
+<nav class=" shadow bg-white sticky-top">
+    <div class="container-fluid">
+      
+        <div class="navbar-container">
+           
+                <div class="row">
+                    <div class="col-2">
+                        <img src="/assets/img/logos/gov.png" width="30%">
+                    </div>
+                    <div class="col-md-7 " style="text-align:center;padding-top:1%">
+                         <h3>امارات اسلامی افغانستان</h3>
+                         <h3>خدمات آنلاین</h3>
+                    </div>
+                  
+                    <div class="col-3">
+                       
+                        <ul class="navbar-nav navigation">
+          
+                            <li class="nav-item" ngbDropdown [placement]="placement">
+                                <a class="nav-link position-relative no-toggle" id="dropdownLang" ngbDropdownToggle>
+                                    <img [src]="selectedLanguage.flagUrl" alt="English" class="langimg" />
+                                    <span>{{ selectedLanguage.lang }}</span>
+                                    <!-- <i class="ft-flag font-medium-3 blue-grey darken-4"></i>
+                      <p class="d-none">Language</p> -->
+                                </a>
+                                <div ngbDropdownMenu aria-labelledby="dropdownLang" class="dropdownLang text-left">
+                                    <a class="dropdown-item py-1 lang" href="javascript:;" *ngFor="let lang of languages" (click)="changeLanguage(lang)">
+                                        <img [src]="lang.flagUrl" alt="English" class="langimg" />
+                                        <span>{{ lang.lang }}</span>
+                                    </a>
+                                </div>
+                            </li>
+                           
+                        </ul>
+                        انتخاب زبان
+                    </div>
+                </div>
+             
+
+  
+        </div>
+    </div>
+</nav>
+<!-- Navbar (Header) Ends -->
+<!--Login Page Starts-->
+<section id="login">
+    <div class="container-fluid">
+      <div class="row m-0">
+        <div class="col-6">
+            <div class="card">
+              <div class="card-content">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-4">
+                      <img src="/assets/img/vaccine.jpg" class="card-img-top">
+                    </div>
+                     <div class="col-md-8">
+                      <h3>{{"VaccineServices"|translate}}</h3>
+                    </div>
+                   
+                   
+                  </div>
+                </div>
+                <div class="card-footer">
+                    <a class="btn btn-round btn-secondary btn-raised btn-block" target="_blank" href="https://www.eservices.nsia.gov.af/public/forms/formsubmit/6020d217a0e08">{{"MoreInfo"|translate}}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <div class="col-6">
+            <div class="card">
+              <div class="card-content">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-4">
+                      <img src="https://nsia.gov.af/assets/logo/amended-logo%20final%20final-01.svg" class="card-img-top" width="100%">
+                    </div>
+                     <div class="col-md-8">
+                      <h3>{{"NewIdServices"|translate}}</h3>
+                    </div>
+                  
+                   
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <a class="btn btn-round btn-secondary btn-raised btn-block" target="_blank" href="https://nid.nsia.gov.af">{{"MoreInfo"|translate}}</a>
+                </div>
+              </div>
+            </div>
+          </div>          
+          <div class="col-6">
+            <div class="card">
+              <div class="card-content">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-4">
+                      <img src="https://nsia.gov.af/assets/logo/amended-logo%20final%20final-01.svg"  class="card-img-top">
+                    </div>
+                     <div class="col-md-8">
+                      <h3>{{"AbsenceIdServices"|translate}}</h3>
+                    </div>
+              
+                   
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <a class="btn btn-round btn-secondary btn-raised btn-block" target="_blank" href="https://www.econsulate.nsia.gov.af">{{"MoreInfo"|translate}}</a>
+                </div>
+              </div>
+            </div>
+          </div>        
+          <div class="col-6">
+            <div class="card">
+              <div class="card-content">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-4">
+                      <img src="/assets/img/passport.jpg" class="card-img-top" style="width:100%">
+                    </div>
+                     <div class="col-md-8">
+                      <h3>{{"PassportServices"|translate}}</h3>
+                    </div>
+                    
+                   
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <a class="btn btn-round btn-secondary btn-raised btn-block" target="_blank" href="https://passport.moi.gov.af/">{{"MoreInfo"|translate}}</a>
+                </div>
+              </div>
+            </div>
+          </div>  
+      </div>
+    </div>
+  </section>
+  <!--Login Page Ends-->
+ 

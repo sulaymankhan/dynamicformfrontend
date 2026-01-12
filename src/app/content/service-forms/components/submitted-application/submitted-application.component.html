@@ -1,0 +1,305 @@
+<app-breadcrum
+  [items]="breadcrum"
+  [links]="links"
+  class="no-margin"
+></app-breadcrum>
+
+<div class="row text-left mt-3">
+  <div class="col-md-12" *ngIf="submittedApp">
+    <ng-container page-tools>
+      <div class="card shadow-z-1 mb-1">
+        <div class="card-header card-bordered pb-3">
+          <div class="row text-center">
+            <div class="col-md-4 col-sm-12 text-center">
+              <div class="">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-raised btn-block"
+                  (click)="showHideApplication()"
+                  [disabled]="applicationTabFlag"
+                >
+                  <app-icon [icon]="icons.application" class="mr-1"></app-icon>
+                  {{ "Application details" | translate }}
+                </button>
+              </div>
+            </div>
+            <div class="col-md-4 col-sm-12 text-center">
+              <div class="">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-raised btn-block"
+                  (click)="showHideNotes()"
+                  [disabled]="notesTabFlag"
+                >
+                  <app-icon [icon]="icons.notes" class="mr-1"></app-icon>
+                  {{ "Application notes" | translate }}
+                </button>
+              </div>
+            </div>
+            <div
+              class="col-md-4 col-sm-12 text-center"
+              *ngIf="applicationTabFlag"
+            >
+              <div class="">
+                
+                <a
+                  type="button"
+                  class="btn btn-secondary btn-raised btn-block"
+                  target="_blank"
+                  [href]="downloadPdfLink"
+                >
+                  <app-icon [icon]="icons.pdf" class="mr-1"></app-icon>
+                  {{ "Generate PDF" | translate }}
+              </a>
+              </div>
+              
+            </div>
+            <div class="col-md-12" *ngIf="(applicationEdit && applicationTabFlag)">
+              <a
+                type="button"
+                [routerLink]="['/public/forms/formsubmit/', form_code,'edit', appId]"
+                [state]="{mode: 'data' }"
+                target="_blank"
+                class="btn btn-secondary btn-raised btn-block"
+              >
+                <app-icon [icon]="icons.edit" class="mr-1"></app-icon>
+                {{ "Edit Application" | translate }}
+            </a>
+            </div>
+            
+            <div class="col-md-4 col-sm-12 text-center" *ngIf="notesTabFlag">
+              <div class="">
+                <button
+                  type="button"
+                  (click)="openAddFormModal()"
+                  class="btn btn-secondary btn-raised btn-block"
+                >
+                  <app-icon [icon]="icons.add" class="mr-1"></app-icon>
+                  {{ "Add note" | translate }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+
+<div col-md-12 col-sm-6>
+  <ngb-accordion [closeOthers]="true" activeIds="static-1">
+    <ngb-panel id="static-1" >
+      <ng-template ngbPanelHeader >
+        <div class="d-flex align-items-center justify-content-between">
+          <button ngbPanelToggle class="btn btn-link container-fluid text-left rounded-0 ngbPanelTitleEdited">
+            {{"Application & Processs" | translate}}
+          </button>
+        </div>
+      </ng-template>
+      <ng-template ngbPanelContent>
+        <div class="col-md-12" *ngIf="applicationTabFlag">
+          <div class="row">
+            <div [ngClass]="{ 'col-md-9': (processes||AppProcessLog), 'col-md-12': (!processes && !AppProcessLog) }"  style="margin: auto;margin-top: 0rem;">
+              <ng-container *ngIf="submittedApp; else loading">
+                <div class="card shadow-z-1">
+                  <div class="card-header card-bordered pb-3">
+                    <div class="row text-center">
+                      <div class="col-md-12 col-sm-12 text-center" >
+                        <span class="orgName">
+                        <h4>  {{
+                          _translate.currentLang == "en"
+                          ? Organization?.english_name
+                          : _translate.currentLang == "ps"
+                          ? Organization?.pashto_name
+                          : Organization?.dari_name
+                          }}</h4>
+                        </span>
+                        <span class="depName">
+                          {{
+                          _translate.currentLang == "en"
+                          ? Department?.english_name
+                          : _translate.currentLang == "ps"
+                          ? Department?.pashto_name
+                          : Department?.dari_name
+                          }}
+                        </span>
+                        <span class="mt-4">
+                          {{ Form?.name }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-conten m-4">
+                    <ng-container *ngIf="tabularValues && tabularValues.length; else loading">
+                      <ngx-datatable class="ngx-datatable responsive {{ tableStyles }}"
+                        [class.table]="currentStyle !== 'listview'" 
+                        [rows]="tabularValues" 
+                        [messages]="{
+                                    emptyMessage: 'No Data' | translate,
+                                    selectedMessage: false
+                                  }" 
+                        [columnMode]="ColumnMode.force" footerHeight="0" headerHeight="auto" [rowHeight]="auto"
+                        [rowClass]="getRowClass" [limit]="1000">
+                        <ngx-datatable-column name="{{ 'Name' | translate }}" 
+                        [sortable]="false" 
+                        [resizeable]="false"
+                          [width]="20">
+                          <ng-template let-value="row" ngx-datatable-cell-template>
+                            {{ getFieldName(value) }}
+                          </ng-template>
+                        </ngx-datatable-column>
+          
+                        <ngx-datatable-column name="{{ 'Value' | translate }}" [sortable]="false" [width]="50">
+                          <ng-template let-value="row" ngx-datatable-cell-template>
+                            <span>{{ value.value }}</span>
+                          </ng-template>
+                        </ngx-datatable-column>
+                      </ngx-datatable>
+                    </ng-container>
+                  </div>
+                </div>
+              </ng-container>
+          
+              <ng-template #loading>
+                <app-loader [template]="'table'" [isLoading]="isLoading" [count]="3"></app-loader>
+              </ng-template>
+            </div>
+            <!-- processes and logs -->
+            <div class="col-md-3">
+              <div class="card border-dark" style="width: auto;margin-top: 2rem;" *ngIf="processes?.length > 0;">
+                <div class="card-header">
+                  {{"Actions"|translate}}
+                </div>
+                <div class="card-body text-dark">
+                  <div *ngFor="let ac of processes; let i = index">
+                    <button type="button" (click)="updateApplicationProcessStatusConfirm(ac)"
+                      class="btn btn-outline-info btn-raised btn-block rounded-0">
+                      <p class="card-text">
+                        {{ ac.description }}
+                      </p>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="card border-dark " style="width: auto;" *ngIf="AppProcessLog">
+                <div class="card-header">
+                  {{"AppProcessLog"|translate}}
+                </div>
+                <div class="card-body text-dark">
+                  <div *ngIf="AppProcessLog.length > 0;">
+                    <div *ngFor="let log of AppProcessLog; let i = index">
+                      <button type="button" style="cursor:no-drop;" class="btn btn-outline-secondary btn-raised btn-block rounded-0">
+                        <p class="card-text">
+                          {{ log.description }} <br>
+                          {{ log.username }}   <br> | {{ log.date }} |
+                        </p>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-12" *ngIf="notesTabFlag">
+          <ng-container>
+            <div class="row">
+              <div
+                class="col-lg-4 col-md-4 col-sm-12"
+                *ngFor="let note of notes; let i = index"
+              >
+                <div class="card shadow-z-1">
+                  <div class="card-header mb-1 text-center">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <h5>{{ "By" | translate }}</h5>
+                        <h6 class="">{{ note.username }}</h6>
+                      </div>
+                      <div class="col-md-6">
+                        <h5>{{ "Updated" | translate }}</h5>
+                        <h6>{{ note.updated_at | date: "MM/dd/yy" }}</h6>
+                      </div>
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="card-content">
+                    <div class="card-body">
+                      <p>
+                        {{ note.description }}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card-footer text-center">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-raised mr-1 m-0"
+                      (click)="openNoteEditModel(note)"
+                    >
+                      {{ "Edit" | translate }}
+                      <app-icon [icon]="icons.edit" class="mr-1"></app-icon>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-raised mr-1 m-0"
+                      (click)="deleteNote(note._id)"
+                    >
+                      {{ "Delete" | translate }}
+                      <app-icon [icon]="icons.delete" class="mr-1"></app-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+          <ng-template #loading>
+            <app-loader
+              [template]="'table'"
+              [isLoading]="isLoading"
+              [count]="3"
+            ></app-loader>
+          </ng-template>
+        </div>
+
+      </ng-template>
+    </ngb-panel>
+    <ngb-panel id="static-2">
+      <ng-template ngbPanelHeader >
+        <div class="d-flex align-items-center justify-content-between">
+          <button ngbPanelToggle class="btn btn-link container-fluid text-left rounded-0 ngbPanelTitleEdited">
+            <span>{{"Application Attachments" | translate}}</span>
+          </button>
+        </div>
+      </ng-template>
+      <ng-template ngbPanelContent>
+        <h4><span style="font-family: 'Bahij Halvetica';">{{ "Attachments" | translate }} : {{ attachmetnsArray.length + attachedPdfs.length }}</span></h4><br>
+        <ul class="list-group">
+          <li class="list-group-item" *ngFor="let a of attachedPdfs;let i=index;"><a [href]="a" target="_blank">{{i+1}} Attachment</a></li>
+        </ul>
+        <div class="row mt-5">
+          <ng-container
+            class="mb-5"
+            *ngIf="attachmetnsArray && attachmetnsArray.length > 0; else loading"
+          >
+            <div class="text-center" style="height: auto; width: 100%;">
+           
+              <ngx-image-viewer [src]="attachmetnsArray"></ngx-image-viewer>
+            </div>
+          </ng-container>
+          <ng-template #loading>
+            <app-loader
+              [template]="'list'"
+              [isLoading]="isLoading"
+              [count]="6"
+            ></app-loader>
+          </ng-template>
+        </div>
+  
+        <div><br></div>
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+</div>
+
+

@@ -1,0 +1,369 @@
+<app-breadcrum [items]="breadcrum" class="no-margin"></app-breadcrum>
+<!-- Basic form layout section start -->
+<section id="horizontal-form-layouts">
+  <div class="row text-left">
+    <div class="col-md-12">
+      <div class="card shadow-z-1">
+        <div class="card-header card-bordered pb-3">
+          <div class="card-header card-bordered pb-3">
+              {{ "Center Info" | translate }}
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="px-3">
+            <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+              <div class="form-body">
+
+                <h4 class="form-section p-1">
+                  <app-icon [icon]="icons.language" class="mr-2"></app-icon>
+                  <span class="fieldHeader">
+                    {{ "Name" | translate }}
+                 </span>
+                </h4>
+               
+                <div class="row ml-0 mr-0">
+                  <div class="col-md-4">
+                    <div class="form-group mb-2">
+                      <span for="name_english">{{
+                        "English" | translate
+                      }}</span>
+                      <input
+                        type="text"
+                        id="name_english"
+                        class="form-control"
+                        formControlName="english_name"
+                        placeholder="{{ 'English' | translate }}"
+                        name="name_english"
+                      />
+                      <small
+                        [hidden]="
+                          form.controls.english_name.valid ||
+                          form.controls.english_name.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "Name in English is required" | translate }}
+                      </small>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-group mb-2">
+                      <span for="name_pashto">{{"Pashto" | translate}}</span>
+                      <input
+                        type="text"
+                        id="name_pashto"
+                        class="form-control"
+                        formControlName="pashto_name"
+                        placeholder="{{ 'Pashto' | translate }}"
+                        name="name_pashto"
+                      />
+                      <small
+                        [hidden]="
+                          form.controls.pashto_name.valid ||
+                          form.controls.pashto_name.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "Name in Pashto is required" | translate }}
+                      </small>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-group mb-2">
+                      <span for="name_dari">{{ "Dari" | translate }}</span>
+                      <input
+                        type="text"
+                        id="name_dari"
+                        class="form-control"
+                        formControlName="dari_name"
+                        placeholder="{{ 'Dari' | translate }}"
+                        name="name_dari"
+                      />
+                      <small
+                        [hidden]="
+                          form.controls.dari_name.valid ||
+                          form.controls.dari_name.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "Name in Dari is required" | translate }}
+                      </small>
+                    </div>
+                  </div>
+                </div>
+
+                <h4 class="form-section p-1">
+                  <app-icon [icon]="icons.contact" class="mr-2"></app-icon>
+                  <span class="fieldHeader">
+                    {{ "Contact" | translate }}
+                 </span>
+                </h4>
+             
+                <div class="row ml-0 mr-0">
+                  <div class="col-md-6">
+                    <div class="form-group mb-2"> 
+                      <span for="contact_number">{{"Contact number" | translate}}</span>
+                      <input
+                        type="text"
+                        id="contact_number"
+                        class="form-control"
+                        formControlName="contact_no"
+                        placeholder="{{ 'Contact number' | translate }}"
+                      />
+                      <small
+                        [hidden]="
+                          form.controls.contact_no.valid ||
+                          form.controls.contact_no.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "Contact number is required" | translate }}
+                      </small>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group mb-2">
+                      <span for="email">{{ "Email" | translate }}</span>
+                      <input
+                        type="text"
+                        id="email"
+                        class="form-control"
+                        formControlName="email"
+                        placeholder="{{ 'Email' | translate }}"
+                      />
+                      <small
+                        [hidden]="
+                          form.controls.email.valid ||
+                          form.controls.email.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "Email is required" | translate }}
+                      </small>
+                    </div>
+                  </div>
+                </div>
+              
+                <h4 class="form-section p-1">
+                  <app-icon [icon]="icons.address" class="mr-2"></app-icon>
+                  <span class="fieldHeader">
+                    {{ "Address" | translate }}
+                 </span>
+                </h4>
+
+                <div class="row ml-0 mr-0">
+                  <div class="col-md-6">
+                    <div class="form-group mb-2">
+                      <span for="address">{{"Address" | translate}}</span>
+                      <input
+                        type="text"
+                        id="address"
+                        class="form-control"
+                        formControlName="address1"
+                        placeholder="{{ 'Address' | translate }}"
+                      />
+                      <small
+                        [hidden]="
+                          form.controls.address1.valid ||
+                          form.controls.address1.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "Address is required" | translate }}
+                      </small>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group mb-2">
+                      <span for="country">{{ "Country" | translate }}</span>
+                      <ng-select
+                        [items]="countries"
+                        class="text-capitalize"
+                        bindLabel="text"
+                        bindValue="id"
+                        [searchable]="true"
+                        placeholder="{{ 'Country' | translate }}"
+                        formControlName="country"
+                      >
+                      </ng-select>
+                      <small
+                        [hidden]="
+                          form.controls.country.valid ||
+                          form.controls.country.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "Country is required" | translate }}
+                      </small>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group mb-2">
+                      <span for="city">{{ "City" | translate }}</span>
+                      <input
+                        type="text"
+                        id="city"
+                        class="form-control"
+                        formControlName="city"
+                        placeholder="{{ 'City' | translate }}"
+                      />
+                      <small
+                        [hidden]="
+                          form.controls.city.valid ||
+                          form.controls.city.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "City is required" | translate }}
+                      </small>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group mb-2">
+                      <span for="postal_code">{{
+                        "Postal code" | translate
+                      }}</span>
+                      <input
+                        type="text"
+                        id="postal_code"
+                        class="form-control"
+                        formControlName="postcode"
+                        placeholder="{{ 'Postal code' | translate }}"
+                      />
+                      <small
+                        [hidden]="
+                          form.controls.postcode.valid ||
+                          form.controls.postcode.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "Postal code is required" | translate }}
+                      </small>
+                    </div>
+                  </div>
+                </div>
+
+                
+                <h4 class="form-section p-1">
+                  <app-icon [icon]="icons.contact" class="mr-2"></app-icon>
+                  <span class="fieldHeader">
+                    {{ "Other info" | translate }}
+                 </span>
+                </h4>
+
+                  <div class="row ml-0 mr-0">
+                    <div class="col-md-6">
+                        <div class="form-group mb-2">
+                          <span for="status">{{ "Status" | translate }}</span>
+                          <ng-select
+                           
+                            class="text-capitalize"
+                          
+                            [searchable]="true"
+                            placeholder="{{ 'Status' | translate }}"
+                            formControlName="status"
+                          >
+
+                          <ng-option *ngFor="let s of statuses" [value]="s.value">
+                            {{
+                              _translate.currentLang == "en"
+                                ? s.english_name
+                                : _translate.currentLang == "ps"
+                                ? s.pashto_name
+                                : s.dari_name
+                            }}
+                          </ng-option>
+
+                          </ng-select>
+                          <small
+                            [hidden]="
+                              form.controls.status.valid ||
+                              form.controls.status.untouched
+                            "
+                            class="text-danger"
+                          >
+                            {{ "Status is required" | translate }}
+                          </small>
+                        </div>
+                      </div>
+                      <!-- <div class="col-md-4">
+                        <div class="form-group mb-2">
+                          <label for="organization_id">{{ "Organization" | translate }}</label>
+                          <ng-select
+                            [items]="orgs"
+                            class="text-capitalize"
+                            bindLabel="english_name"
+                            bindValue="id"
+                            [searchable]="true"
+                            placeholder="{{ 'Organization' | translate }}"
+                            formControlName="organization_id"
+                          >
+                          </ng-select>
+                          <small
+                            [hidden]="
+                              form.controls.organization_id.valid ||
+                              form.controls.organization_id.untouched
+                            "
+                            class="text-danger"
+                          >
+                            {{ "Organization is required" | translate }}
+                          </small>
+                        </div>
+                      </div> -->
+                      <div class="col-md-6">
+                        <div class="form-group mb-2">
+                          <span for="is_appointments_enabled">{{ "Appointment" | translate }}</span>
+                          <ng-select
+                          
+                            class="text-capitalize"
+                           
+                            [searchable]="true"
+                            placeholder="{{ 'Appointment' | translate }}"
+                            formControlName="is_appointments_enabled"
+                            (change)="checkIsAppointmentRequired($event)"
+                          >
+                          <ng-option *ngFor="let a of appoints" [value]="a.value">
+                            {{
+                              _translate.currentLang == "en"
+                                ? a.english_name
+                                : _translate.currentLang == "ps"
+                                ? a.pashto_name
+                                : a.dari_name
+                            }}
+                          </ng-option>
+                          </ng-select>
+                          <small
+                            [hidden]="
+                              form.controls.is_appointments_enabled.valid ||
+                              form.controls.is_appointments_enabled.untouched
+                            "
+                            class="text-danger"
+                          >
+                            {{ "Appointment value is required" | translate }}
+                          </small>
+                        </div>
+                      </div>
+                  </div>
+              </div>
+             
+              <div class="form-actions right">
+                <button
+                  type="submit"
+                  class="btn btn-raised btn-primary"
+                  [disabled]="form.invalid || !form.dirty || isSubmitting"
+                >
+                  <app-icon
+                    [icon]="orgId && centerId ? icons.edit : icons.add"
+                    class="mr-2"
+                  >
+                  </app-icon
+                  >{{ getActionButtonText | translate }}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+<div class="menu-dropdown" dropdown placement="bottom right" container="body">
+  <app-nav-link class="dropdown-toggle" dropdownToggle>
+    <div #iconView *ngIf="!iconHidden; else withIcon">
+      <ng-content select="[menu-icon]"></ng-content>
+    </div>
+
+    <ng-template #withIcon>
+      <app-icon [icon]="icons.ellipsisH" size="1x"></app-icon>
+    </ng-template>
+  </app-nav-link>
+
+  <div *dropdownMenu class="dropdown-menu dropdown-menu-right py-2">
+    <ng-content></ng-content>
+  </div>
+</div>

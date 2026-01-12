@@ -1,0 +1,393 @@
+{
+    "country":"1",
+    "province":"کابل",
+    "district":"پغمان",
+    "village:"قرغه"
+}
+
+
+
+{
+    "form": {
+        "id": 7,
+        "name": "payload form",
+        "code": "6059c5c3262be",
+        "service_id": 1,
+        "created_at": "2021-03-23 10:41:07",
+        "updated_at": "2021-03-23 10:41:07",
+        "deleted_at": null
+    },
+    "organization": {
+        "id": 1,
+        "english_name": "Ministry of Public Health",
+        "dari_name": "وزارت صحت عامه",
+        "pashto_name": "دعامې ورغتیا وزارت",
+        "contact_no": "0093202301374",
+        "email": "info.access@moph.gov.af",
+        "address1": "چهار راهی مسعود, جاده وزیرمحمداکبر خان",
+        "address2": "چهار راهی مسعود, جاده وزیرمحمداکبر خان",
+        "city": "کابل",
+        "postcode": "0000",
+        "country": "1",
+        "logo": "files/826cbbce3f154d782659286570ef5d5124d0bd31.png",
+        "created_at": "2021-02-08 05:48:17",
+        "updated_at": "2021-02-28 11:46:54",
+        "deleted_at": null
+    },
+    "department": {
+        "id": 1,
+        "english_name": "FIGHTING AGAINST COVID-19 DIRECTORATE",
+        "dari_name": "ریاست مرکز رسیدگی به حالات اضطرار و کرونا",
+        "pashto_name": "د کووید-۱۹ ناروغی سره مبارزی ریاست",
+        "logo": "files/fa7122bf46cec156695af3cd40da396b9c21c2c9.jpeg",
+        "contact_no": "0093202301374",
+        "email": "info.access@moph.gov.af",
+        "address1": "د مسعود څلور لاری، د وزیرمحمداکبر خان سرک",
+        "address2": "د مسعود څلور لاری، د وزیرمحمداکبر خان سرک",
+        "city": "کابل",
+        "postcode": "0000",
+        "country": "1",
+        "organization_id": 1,
+        "accepts_online_payments": 0,
+        "stripe_public_key": null,
+        "created_at": "2021-02-08 05:52:33",
+        "updated_at": "2021-02-08 05:52:33",
+        "deleted_at": null
+    },
+    "elements": [
+        {
+            "id": 125,
+            "name": "_u63omjy7jx",
+            "label_fa": "Instructions",
+            "label_ps": "Instructions",
+            "label_en": "Instructions",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "instruction",
+            "column_width": 12,
+            "form_id": 7,
+            "field_order": 1,
+            "options": [
+                "<ol><li>welcome here</li><li>welcome again</li><li>why welcome</li><li>no welcome</li><li>good welcome</li><li>bad welcome</li></ol>",
+                "<ol><li>welcome here</li><li>welcome again</li><li>why welcome</li><li>no welcome</li><li>good welcome</li><li>bad welcome</li></ol>",
+                "<ol><li>welcome here</li><li>welcome again</li><li>why welcome</li><li>no welcome</li><li>good welcome</li><li>bad welcome</li></ol>"
+            ],
+            "created_at": "2021-03-23 10:48:29",
+            "updated_at": "2021-03-23 10:55:08",
+            "deleted_at": null,
+            "validations": []
+        },
+        {
+            "id": 114,
+            "name": "_hc24tfbwy39",
+            "label_fa": "name",
+            "label_ps": "name",
+            "label_en": "name",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "textBox",
+            "column_width": 12,
+            "form_id": 7,
+            "field_order": 2,
+            "options": [],
+            "created_at": "2021-03-23 10:41:25",
+            "updated_at": "2021-03-23 10:55:08",
+            "deleted_at": null,
+            "validations": []
+        },
+        {
+            "id": 116,
+            "name": "_rf3w1ccwjy",
+            "label_fa": "Gender",
+            "label_ps": "Gender",
+            "label_en": "Gender",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "radioBox",
+            "column_width": 12,
+            "form_id": 7,
+            "field_order": 3,
+            "options": [
+                {
+                    "label_en": "Male",
+                    "label_ps": "Male",
+                    "label_fa": "Male",
+                    "value": "Male"
+                },
+                {
+                    "label_en": "Female",
+                    "label_ps": "Female",
+                    "label_fa": "Female",
+                    "value": "Female"
+                }
+            ],
+            "created_at": "2021-03-23 10:42:18",
+            "updated_at": "2021-03-23 10:52:52",
+            "deleted_at": null,
+            "validations": []
+        },
+        {
+            "id": 119,
+            "name": "_l9vsbmmmgb",
+            "label_fa": "Province",
+            "label_ps": "Province",
+            "label_en": "Province",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "selectBox",
+            "column_width": 6,
+            "form_id": 7,
+            "field_order": 4,
+            "options": [
+                {
+                    "label_en": "Paktika",
+                    "label_ps": "Paktika",
+                    "label_fa": "Paktika",
+                    "value": "Paktika"
+                },
+                {
+                    "label_en": "Kabul",
+                    "label_ps": "Kabul",
+                    "label_fa": "Kabul",
+                    "value": "Kabul"
+                },
+                {
+                    "label_en": "Laghman",
+                    "label_ps": "Laghman",
+                    "label_fa": "Laghman",
+                    "value": "Laghman"
+                },
+                {
+                    "label_en": "Kandahar",
+                    "label_ps": "Kandahar",
+                    "label_fa": "Kandahar",
+                    "value": "Kandahar"
+                }
+            ],
+            "created_at": "2021-03-23 10:44:33",
+            "updated_at": "2021-03-23 10:51:51",
+            "deleted_at": null,
+            "validations": []
+        },
+        {
+            "id": 117,
+            "name": "_cgwhjtwnv6",
+            "label_fa": "life Status",
+            "label_ps": "life Status",
+            "label_en": "life Status",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "radioButton",
+            "column_width": 6,
+            "form_id": 7,
+            "field_order": 5,
+            "options": [
+                {
+                    "label_en": "Dead",
+                    "label_ps": "Dead",
+                    "label_fa": "Dead",
+                    "value": "Dead"
+                },
+                {
+                    "label_en": "Alive",
+                    "label_ps": "Alive",
+                    "label_fa": "Alive",
+                    "value": "Alive"
+                },
+                {
+                    "label_en": "Depressed",
+                    "label_ps": "Depressed",
+                    "label_fa": "Depressed",
+                    "value": "Depressed"
+                }
+            ],
+            "created_at": "2021-03-23 10:43:15",
+            "updated_at": "2021-03-23 10:52:52",
+            "deleted_at": null,
+            "validations": []
+        },
+        {
+            "id": 120,
+            "name": "_5x7eljmv0fy",
+            "label_fa": "Subjects",
+            "label_ps": "Subjects",
+            "label_en": "Subjects",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "selectMultipleBox",
+            "column_width": 6,
+            "form_id": 7,
+            "field_order": 6,
+            "options": [
+                {
+                    "label_en": "C language",
+                    "label_ps": "C language",
+                    "label_fa": "C language",
+                    "value": "C language"
+                },
+                {
+                    "label_en": "Java",
+                    "label_ps": "Java",
+                    "label_fa": "Java",
+                    "value": "Java"
+                },
+                {
+                    "label_en": "Php",
+                    "label_ps": "Php",
+                    "label_fa": "Php",
+                    "value": "Php"
+                },
+                {
+                    "label_en": "JavaScript",
+                    "label_ps": "JavaScript",
+                    "label_fa": "JavaScript",
+                    "value": "JavaScript"
+                }
+            ],
+            "created_at": "2021-03-23 10:45:39",
+            "updated_at": "2021-03-23 10:52:52",
+            "deleted_at": null,
+            "validations": []
+        },
+        {
+            "id": 118,
+            "name": "_kbh7qbls14",
+            "label_fa": "Country",
+            "label_ps": "Country",
+            "label_en": "Country",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "selectBox",
+            "column_width": 6,
+            "form_id": 7,
+            "field_order": 7,
+            "options": [
+                {
+                    "label_en": "Afghanistan",
+                    "label_ps": "افغانستان",
+                    "label_fa": "افغانستان",
+                    "value": "Afghanistan"
+                },
+                {
+                    "label_en": "Albania",
+                    "label_ps": "البانیا",
+                    "label_fa": "البانیا",
+                    "value": "Albania"
+                },
+                {
+                    "label_en": "Algeria",
+                    "label_ps": "الجزایر",
+                    "label_fa": "الجزایر",
+                    "value": "Algeria"
+                },
+         
+            ],
+            "created_at": "2021-03-23 10:43:36",
+            "updated_at": "2021-03-23 10:52:52",
+            "deleted_at": null,
+            "validations": []
+        },
+        {
+            "id": 122,
+            "name": "_xy1n7k68ff",
+            "label_fa": "DOB",
+            "label_ps": "DOB",
+            "label_en": "DOB",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "shamsiDateBox",
+            "column_width": 6,
+            "form_id": 7,
+            "field_order": 8,
+            "options": [],
+            "created_at": "2021-03-23 10:46:26",
+            "updated_at": "2021-03-23 10:52:52",
+            "deleted_at": null,
+            "validations": []
+        },
+        {
+            "id": 115,
+            "name": "_m0uufozc8io",
+            "label_fa": "message",
+            "label_ps": "message",
+            "label_en": "message",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "textAreaBox",
+            "column_width": 12,
+            "form_id": 7,
+            "field_order": 9,
+            "options": [],
+            "created_at": "2021-03-23 10:41:41",
+            "updated_at": "2021-03-23 10:55:09",
+            "deleted_at": null,
+            "validations": []
+        },
+        {
+            "id": 123,
+            "name": "_b6gniafhj3",
+            "label_fa": "Photo",
+            "label_ps": "Photo",
+            "label_en": "Photo",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "singleFileUpload",
+            "column_width": 12,
+            "form_id": 7,
+            "field_order": 10,
+            "options": [],
+            "created_at": "2021-03-23 10:46:51",
+            "updated_at": "2021-03-23 10:55:09",
+            "deleted_at": null,
+            "validations": []
+        },
+        {
+            "id": 124,
+            "name": "_8cquwdvt6bf",
+            "label_fa": "Documents",
+            "label_ps": "Documents",
+            "label_en": "Documents",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "multipleFileUpload",
+            "column_width": 12,
+            "form_id": 7,
+            "field_order": 11,
+            "options": [],
+            "created_at": "2021-03-23 10:47:26",
+            "updated_at": "2021-03-23 10:55:09",
+            "deleted_at": null,
+            "validations": []
+        },
+        {
+            "id": 121,
+            "name": "_j0tqqb1oxoa",
+            "label_fa": "Agree",
+            "label_ps": "Agree",
+            "label_en": "Agree",
+            "hint_fa": null,
+            "hint_ps": null,
+            "hint_en": null,
+            "type": "checkBox",
+            "column_width": 12,
+            "form_id": 7,
+            "field_order": 12,
+            "options": [],
+            "created_at": "2021-03-23 10:46:03",
+            "updated_at": "2021-03-23 10:55:09",
+            "deleted_at": null,
+            "validations": []
+        }
+    ]
+}

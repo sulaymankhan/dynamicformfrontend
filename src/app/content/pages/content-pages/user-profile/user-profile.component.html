@@ -1,0 +1,113 @@
+<app-page-header pre="User Profile">
+    <ng-container page-tools>
+        <ul class="nav">
+            <li class="nav-item mr-2">
+                <button type="button" class="btn btn-secondary btn-raised" [disabled]="editFlag" (click)="allowEditing('true')">
+                    <app-icon [icon]="icons.add" class="mr-1"></app-icon>
+                    {{ "Edit Profile" | translate }}
+                    
+                </button>
+            </li>
+        </ul>
+    </ng-container>
+</app-page-header>
+
+<ng-container>
+    <div class="card">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="text-center mt-2">
+                        <img src="http://ssl.gstatic.com/accounts/ui/avatar_2x.png" class="avatar img-circle img-thumbnail" alt="avatar">
+                    </div>
+                </div>
+
+                <div class="col-md-9">
+                    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+                        <div class="form-body row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="name"><b>{{ "Name" | translate }}</b></label>
+                                    <input type="text" class="form-control" formControlName="name" placeholder="first name" title="{{ 'Name' | translate }}">
+                                </div>
+                                <small [hidden]="
+                                    form.controls.name.valid ||
+                                        form.controls.name.untouched
+                                     " class="text-danger">
+                                     {{ "Name  is required" | translate }}
+                                </small>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="username"><b>{{ "Username" | translate }}</b></label>
+                                    <input type="text" class="form-control" formControlName="username" placeholder="Enter Username" title="enter username if any.">
+                                </div>
+
+                                <small [hidden]="
+                        form.controls.username.valid ||
+                        form.controls.username.untouched
+                        " class="text-danger">
+                            {{ "Username  is required" | translate }}
+                        </small>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="email"><b>{{ "Email" | translate }}</b></label>
+                                    <input type="email" class="form-control" formControlName="email" placeholder="Enter Email" title="enter your email.">
+                                </div>
+
+                                <small [hidden]="
+                        form.controls.email.valid ||
+                        form.controls.email.untouched
+                        " class="text-danger">
+                            {{ "Email  is required" | translate }}
+                        </small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="password"><b>{{ "Password" | translate }}</b></label>
+                                    <input type="password" class="form-control" [(ngModel)]="pass" formControlName="password">
+                                </div>
+
+                                <small [hidden]="
+                        form.controls.password.valid ||
+                        form.controls.password.untouched
+                        " class="text-danger">
+                            {{ "Password is min(6) required" | translate }}
+                        </small>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="verify"><b>{{ "Verify" | translate }}</b></label>
+                                    <input type="password" class="form-control" [(ngModel)]="ver" formControlName="verify">
+                                </div>
+                                <small *ngIf="ver == ''" [hidden]="
+                            form.controls.verify.valid ||
+                            form.controls.verify.untouched
+                            " class="text-danger">
+                                {{ "Password Verify is required" | translate }}
+                            </small>
+                                <small class="text-danger" *ngIf="pass != ver && ver != ''">
+                                {{"password is not matching!" | translate}}
+                            </small>
+                            </div>
+                            <div class="col-md-12">
+                                <hr>
+                            </div>
+                            <div class="col-md-6 float-left">
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-info btn-raised" [disabled]="form.invalid || !form.dirty || isSubmitting">
+                                <app-icon [icon]="icons.save" class="mr-1"></app-icon>
+                                {{"Update profile" | translate}}
+                            </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <li *ngIf="error" class="alert alert-danger">{{error || json}}</li>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-container>

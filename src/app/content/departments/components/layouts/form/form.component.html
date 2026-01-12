@@ -1,0 +1,336 @@
+<div class="px-3">
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-body">
+      <h4 class="form-section p-1">
+        <span class="fieldHeader">
+          <app-icon [icon]="icons.language" class="mr-2"></app-icon>
+          {{ "Name" | translate }}
+       </span>
+      </h4>
+      <div class="row ml-0 mr-0">
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="name_english">{{ "English" | translate }}</span>
+            <input
+              type="text"
+              id="name_english"
+              class="form-control"
+              formControlName="english_name"
+              placeholder="{{ 'English' | translate }}"
+              name="name_english"
+            />
+            <small
+              [hidden]="
+                form.controls.english_name.valid ||
+                form.controls.english_name.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Name in English is required" | translate }}
+            </small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="name_pashto">{{ "Pashto" | translate }}</span>
+            <input
+              type="text"
+              id="name_pashto"
+              class="form-control"
+              formControlName="pashto_name"
+              placeholder="{{ 'Pashto' | translate }}"
+              name="name_pashto"
+            />
+            <small
+              [hidden]="
+                form.controls.pashto_name.valid ||
+                form.controls.pashto_name.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Name in Pashto is required" | translate }}
+            </small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="name_dari">{{ "Dari" | translate }}</span>
+            <input
+              type="text"
+              id="name_dari"
+              class="form-control"
+              formControlName="dari_name"
+              placeholder="{{ 'Dari' | translate }}"
+              name="name_dari"
+            />
+            <small
+              [hidden]="
+                form.controls.dari_name.valid ||
+                form.controls.dari_name.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Name in Dari is required" | translate }}
+            </small>
+          </div>
+        </div>
+      </div>
+      <h4 class="form-section p-1">
+        <app-icon [icon]="icons.contact" class="mr-2"></app-icon>
+        <span class="fieldHeader">
+          {{ "Contact" | translate }}
+       </span>
+      </h4>
+      
+      <div class="row ml-0 mr-0">
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span for="contact_number">{{
+              "Contact number" | translate
+            }}</span>
+            <input
+              type="text"
+              id="contact_number"
+              class="form-control"
+              formControlName="contact_no"
+              placeholder="{{ 'Contact number' | translate }}"
+            />
+            <small
+              [hidden]="
+                form.controls.contact_no.valid ||
+                form.controls.contact_no.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Contact number is required" | translate }}
+            </small>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span for="email">{{ "Email" | translate }}</span>
+            <input
+              type="text"
+              id="email"
+              class="form-control"
+              formControlName="email"
+              placeholder="{{ 'Email' | translate }}"
+            />
+            <small
+              [hidden]="
+                form.controls.email.valid || form.controls.email.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Email is required" | translate }}
+            </small>
+          </div>
+        </div>
+      </div>
+      <h4 class="form-section p-1">
+        <app-icon [icon]="icons.address" class="mr-2"></app-icon>
+        <span class="fieldHeader">
+        {{ "Address" | translate }}
+       </span>
+      </h4>
+      <div class="row ml-0 mr-0">
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span for="address_1">{{ "Address 1" | translate }}</span>
+            <input
+              type="text"
+              id="address_1"
+              class="form-control"
+              formControlName="address1"
+              placeholder="{{ 'Address line 1' | translate }}"
+            />
+            <small
+              [hidden]="
+                form.controls.address1.valid || form.controls.address1.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Address is required" | translate }}
+            </small>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span for="address_2">{{ "Address 2" | translate }}</span>
+            <input
+              type="text"
+              id="address_2"
+              class="form-control"
+              formControlName="address2"
+              placeholder="{{ 'Address line 2' | translate }}"
+            />
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="city">{{ "City" | translate }}</span>
+            <input
+              type="text"
+              id="city"
+              class="form-control"
+              formControlName="city"
+              placeholder="{{ 'City' | translate }}"
+            />
+            <small
+              [hidden]="
+                form.controls.city.valid || form.controls.city.untouched
+              "
+              class="text-danger"
+            >
+              {{ "City is required" | translate }}
+            </small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="postal_code">{{ "Postal code" | translate }}</span>
+            <input
+              type="text"
+              id="postal_code"
+              class="form-control"
+              formControlName="postcode"
+              placeholder="{{ 'Postal code' | translate }}"
+            />
+            <small
+              [hidden]="
+                form.controls.postcode.valid || form.controls.postcode.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Postal code is required" | translate }}
+            </small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="country">{{ "Country" | translate }}</span>
+            <ng-select
+              [items]="countries"
+              class="text-capitalize"
+              bindLabel="text"
+              bindValue="id"
+              [searchable]="true"
+              placeholder="{{ 'Country' | translate }}"
+              formControlName="country"
+            >
+            </ng-select>
+            <small
+              [hidden]="
+                form.controls.country.valid || form.controls.country.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Country is required" | translate }}
+            </small>
+          </div>
+        </div>
+      </div>
+      <h4 class="form-section p-1">
+        <app-icon [icon]="icons.image" class="mr-2"></app-icon>
+        <span class="fieldHeader">
+            {{ "Logo/Image" | translate }}
+       </span>
+      </h4>
+      <div class="row ml-0 mr-0">
+        <div class="col-md-4">
+          <div
+            [dropzone]="singleConfig"
+            class="dropzone dropzone-container"
+            message="Click or drag images here to upload"
+            (init)="onUploadInit($event)"
+            (error)="onUploadError($event)"
+            (success)="onUploadSuccess($event)"
+          >
+            <div class="dz-message needsclick">
+              <app-icon [icon]="icons.cloudUpload" size="5x"></app-icon>
+              <br>
+              <span class="dropzone-msg-title mt-4">
+                {{ "Drop image here or Click to upload" | translate }}
+              </span>
+            </div>
+          </div>
+          <small
+            [hidden]="form.controls.logo.valid || form.controls.logo.untouched"
+            class="text-danger"
+          >
+          <span>
+            {{ "Logo/Image is required" | translate }}
+          </span>  
+          </small>
+        </div>
+        <div
+          class="col-md-4 img-thumbnail text-center m-auto"
+          *ngIf="form.value?.logo"
+        >
+          <img
+            class="img-fluid"
+            [lazyLoad]="_organization.imageEndpointUrl + form.value?.logo"
+          />
+        </div>
+      </div>
+      <h4 class="form-section p-1">
+        <app-icon [icon]="icons.image" class="mr-2"></app-icon>
+          <span class="fieldHeader">
+            {{ "Online payment" | translate }}
+          </span>
+      </h4>
+      <div class="row ml-0 mr-0">
+        <div class="col-md-4">
+         
+          <div class="form-group">
+            <div
+              class="custom-control custom-radio custom-control-inline float-left"
+            >
+              <input
+                type="radio"
+                id="customRadioInline1"
+                formControlName="accepts_online_payments"
+                value="1"
+                class="custom-control-input"
+              />
+              <label class="custom-control-label" for="customRadioInline1">
+                <span>
+                  {{"Yes" | translate}}
+                </span>
+              </label>
+            </div>
+            <div
+              class="custom-control custom-radio custom-control-inline float-left"
+            >
+              <input
+                type="radio"
+                id="customRadioInline2"
+                formControlName="accepts_online_payments"
+                value="0"
+                class="custom-control-input"
+              />
+              <label class="custom-control-label" for="customRadioInline2">{{
+                "No" | translate
+              }}</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="form-actions right">
+      <button
+        type="submit"
+        class="btn btn-raised btn-primary"
+        [disabled]="form.invalid || !form.dirty || isSubmitting"
+      >
+        <app-icon
+          [icon]="formMode === 'create' ? icons.add : icons.edit"
+          class="mr-2"
+        >
+        </app-icon
+        >{{ getActionButtonText | translate }}
+      </button>
+    </div>
+  </form>
+</div>

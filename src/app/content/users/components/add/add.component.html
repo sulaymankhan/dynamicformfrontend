@@ -1,0 +1,26 @@
+<app-breadcrum [items]="breadcrum" class="no-margin"></app-breadcrum>
+<!-- Basic form layout section start -->
+<section id="horizontal-form-layouts">
+    <div class="row text-left">
+        <div class="col-md-12">
+            <div class="card shadow-z-1">
+                <div class="card-header card-bordered pb-3">
+                    <div class="card-header card-bordered pb-3">
+                        {{ "User Info" | translate }}
+                    </div>
+                  </div>
+                <div class="card-content">
+                    <app-user-form [formMode]="'create'" (result)="addUser($event)" [isSubmitting]="isSubmitting" [error]="error">
+                    </app-user-form>
+                    <div>
+                        <ul class="list-group" *ngIf="error">
+                            <li class="list-group-item">{{error.message}}</li>
+                            <li class="list-group-item list-group-item-danger">{{error | json}}</li>
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

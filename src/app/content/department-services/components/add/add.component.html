@@ -1,0 +1,17 @@
+<section id="horizontal-form-layouts" dir="{{getDirection}}">
+  <div class="row {{getDirection === 'ltr'?'text-left':'text-right'}}">
+    <div class="col-md-12">
+      <div class="card shadow-z-1 m-0">
+        <div class="card-header card-bordered pb-3">
+          <div class="card-header card-bordered pb-3">
+            {{ "Service Info" | translate }}
+          </div>
+        </div>
+        <div class="card-content">
+          <app-service-form [formMode]="'create'" (result)="addService($event)" [isSubmitting]="isSubmitting">
+          </app-service-form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

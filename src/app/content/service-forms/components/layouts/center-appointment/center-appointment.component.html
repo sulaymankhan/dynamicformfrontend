@@ -1,0 +1,125 @@
+<div class="row centerClass">
+  <!-- countries part -->
+  <div class="col-md-3">
+    <ng-select
+      class="text-capitalize"
+      [closeOnSelect]="true"
+      [searchable]="true"
+      (change)="selectCountry($event)"
+      placeholder="{{
+        _translate.currentLang == 'en'
+          ? 'Center'
+          : _translate.currentLang == 'ps'
+          ? 'هیواد'
+          : 'مملکت'
+      }}"
+    >
+    <ng-option *ngFor="let c of countries" [value]="c">{{c}}</ng-option>
+    </ng-select>
+  </div>
+  <div class="col-md-3" >
+    <ng-select
+    *ngIf="selectedCountry"
+        class="text-capitalize"
+        [closeOnSelect]="true"
+        [searchable]="true"
+        (change)="selectCity($event)"
+        placeholder="{{
+          _translate.currentLang == 'en'
+            ? 'Center'
+            : _translate.currentLang == 'ps'
+            ? 'ښار'
+            : 'شهر'
+        }}"
+      >
+      <ng-option *ngFor="let c of cities" [value]="c">{{c}}</ng-option>
+      </ng-select>  
+  </div>
+  <div class="col-md-6" >
+    <ng-select 
+      *ngIf="selectedCity"
+      class="text-capitalize"
+      [closeOnSelect]="true"
+      [searchable]="true"
+      (change)="changeCenter($event)"
+      placeholder="{{
+        _translate.currentLang == 'en'
+          ? 'Center'
+          : _translate.currentLang == 'ps'
+          ? 'مرکزونه'
+          : 'مراکز'
+      }}"
+    >
+      <ng-option *ngFor="let c of filterCenters()" [value]="c">{{ _translate.currentLang == 'en'?c.english_name :_translate.currentLang == 'ps'?c.pashto_name:c.dari_name }}</ng-option>
+    </ng-select>
+  </div>
+
+
+
+         <div class="col-md-12 mt-2">
+          <span for="appointment_date" style="display: block" class="p-3" *ngIf="appointments && appointments.length>0"
+            >{{
+              _translate.currentLang == "en"
+                ? 'Appointment Date'
+                : _translate.currentLang == "ps"
+                ? 'د ملاقات نیټه'
+                : 'تاریخ ملاقات'
+            }}
+          </span>
+            <div class="row">
+                <div class="col-md-3" *ngFor="let app of appointments">
+                    <button type="button" 
+                    class="btn btn-outline-info btn-block text-balck" 
+                    [ngClass]="{'active':selectedAppointmentButton == app.month}"
+                    (click)="changeAppointment(app)">
+                    {{ app.month }}
+                    </button>
+                </div>
+            </div>
+        </div> 
+
+
+        <div class="col-md-12 mt-2">
+          <span for="appointment_date" style="display: block" class="p-3" *ngIf="appointments && slots && slots.length>0"
+            >{{
+              _translate.currentLang == "en"
+                ? 'Appointment Time'
+                : _translate.currentLang == "ps"
+                ? 'د ملاقات وخت'
+                : 'زمان ملاقات'
+            }}
+          </span>
+          <div class="row">
+              <div class="col-md-3" *ngFor="let s of slots">
+                  <button type="button" 
+                  class="btn btn-outline-secondary btn-block text-dark" 
+                  [ngClass]="{'active':selectedAppTimeButton == s.label}"
+                  (click)="changeAppointmentTime(s)">
+                  {{ s.label }}
+                  </button>
+              </div>
+          </div>
+      </div> 
+
+  <!-- province part -->
+  <!-- <div class="col-md-6">
+    <ng-select
+      class="text-capitalize"
+      (change)="changeAppointment($event)"
+      [searchable]="true"
+      placeholder="{{
+        _translate.currentLang == 'en'
+          ? 'Appointments'
+          : _translate.currentLang == 'ps'
+          ? 'ملاقات'
+          : 'ملاقاتونه'
+      }}"
+    >
+      <ng-option *ngFor="let a of appointments" [value]="a"
+        >{{ a.month }} <span> - </span> {{ a.times[0].label }}</ng-option
+      >
+
+    </ng-select>
+  </div> -->
+</div>
+

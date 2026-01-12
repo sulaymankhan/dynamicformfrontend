@@ -1,0 +1,49 @@
+<app-breadcrum [items]="breadcrum" [links]="links" class="no-margin"></app-breadcrum>
+<app-page-header pre="Forms" [title]="title" [sub]="totalCount">
+</app-page-header>
+<div class="container-fluid">
+    <div class="card shadow-z-1">
+        <div class="card-header card-bordered pb-3" *ngIf="submittedforms.rows && submittedforms.rows.length; else loading">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <input type="text" id="name" class="form-control" [(ngModel)]="reference_no" (ngModelChange)="searchByQuery($event)" placeholder="{{'Search'| translate}} " name="name" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <ng-container *ngIf="submittedforms.rows && submittedforms.rows.length; else loading">
+                <ngx-datatable class="ngx-datatable responsive {{ tableStyles }}" [class.table]="true" [rows]="submittedforms.rows" [messages]="{
+            emptyMessage: 'No Data' | translate,
+            totalMessage: 'Total' | translate,
+            selectedMessage: false
+          }" [columnMode]="ColumnMode.force" headerHeight="auto" rowHeight="auto" footerHeight="auto" [limit]="10">
+                    <!-- Column Definitions -->
+                    <ngx-datatable-column *ngFor="let c of columnNames; let i=index" [name]="c.label" [sortable]="false" [width]="100" cellClass="text-center" headerClass="text-center">
+                        <ng-template let-value="row" class="justify-content-end" ngx-datatable-cell-template>
+                            <span>{{ setColumnValue(value,i)}}</span>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="{{ 'Actions' | translate }}" [sortable]="false" [width]="100" [canAutoResize]="false" [draggable]="false" [resizeable]="false" cellClass="text-center" headerClass="text-center">
+                        <ng-template let-value="row" ngx-datatable-cell-template>
+                            <div class="justify-content-end">
+                                <a class="btn btn-outline-info btn-raised btn-sm btn-icon round mr-1 mb-0" [routerLink]="['/forms', 'submitted_application', app_id]" title="View Application" style="min-width: 30px">
+                                    <app-icon [icon]="icons.view" size="sm"></app-icon>
+                                </a>
+
+                                <button class="btn btn-outline-danger btn-raised btn-sm btn-icon round mr-1 mb-0" title="Delete application" (click)="deleteConfirmText(app_id)" style="min-width: 30px">
+                                    <app-icon [icon]="icons.delete" size="sm"></app-icon>
+                                </button>
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </ng-container>
+
+            <ng-template #loading>
+                <app-loader [template]=" 'table' " [isLoading]="isLoading " [count]="3 "></app-loader>
+            </ng-template>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+@import url("https://fonts.googleapis.com/css2?family=Lateef&display=swap");
+
+.btnClass a button {
+  font-family: "Bahij Halvetica", cursive;
+  font-weight: 800;
+  font-size: 12px;
+  font-style: normal;
+}
+
+:host {
+  &.no-margin {
+    .breadcrumb {
+      margin: 0;
+    }
+  }
+
+  &.clean {
+    .breadcrumb {
+      border-radius: 0;
+      background-color: transparent;
+    }
+  }
+
+  &.dark {
+    .breadcrumb-link {
+      color: #d9e2ef;
+    }
+
+    .breadcrumb-item {
+      &.active {
+        color: #fff;
+      }
+    }
+  }
+}
+
+.custom-separator {
+  .breadcrumb-item {
+    + .breadcrumb-item {
+      &:before {
+        display: none;
+      }
+      font-family: "Bahij Halvetica" !important;
+    }
+  }
+  .breadcrumb {
+    border-bottom: 1px solid #d3dce9;
+    background-color: transparent !important;
+  }
+}

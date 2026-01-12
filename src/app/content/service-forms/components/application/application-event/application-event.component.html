@@ -1,0 +1,64 @@
+<app-page-header pre="Events" [title]="title" [sub]="totalCount">
+</app-page-header>
+<div class="container-fluid">
+  <div class="card shadow-z-1">
+    <div class="card-header card-bordered pb-3">
+      <div class="row">
+        <div class="col-md-10">
+          <div class="form-group">
+            <input
+              type="text"
+              id="name"
+              class="form-control"
+              placeholder="{{'Search'| translate}} "
+              name="name"
+              [(ngModel)]="searchKeyword"
+            />
+          </div>
+        </div>
+
+      
+        <div class="col-md-2">
+                    <button type="button" (click)="searchByQuery(searchKeyword)" class="btn btn-raised btn-primary btn-block">
+            <app-icon [icon]="icons.search" class="mr-2"> </app-icon> {{"Search"| translate}}
+          </button>
+                </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <ng-container *ngIf="events && events.length; else loading">
+        <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">App Id</th>
+                <th scope="col">Description</th>
+                <th scope="col">User</th>
+                <th scope="col">Finish</th>
+                <th scope="col">Updated</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let e of events; let i = index">
+                <th scope="row">{{i+1}}</th>
+                <td>{{e.application_id}}</td>
+                <td>{{e.description}}</td>
+                <td>{{e.user_id}}</td>
+                <td>{{e.finished==null?'NA':'Finished'}}</td>
+                <td>{{e.updated_at | date:'mediumDate'}}</td>
+              </tr>
+          
+            </tbody>
+          </table>
+      </ng-container>
+
+      <ng-template #loading>
+        <app-loader
+          [template]="'table'"
+          [isLoading]="isLoading"
+          [count]="3"
+        ></app-loader>
+      </ng-template>
+    </div>
+  </div>
+</div>

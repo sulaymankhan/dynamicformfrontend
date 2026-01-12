@@ -1,0 +1,78 @@
+<app-breadcrum
+  [items]="breadcrum"
+  [links]="links"
+  class="no-margin"
+></app-breadcrum>
+<div class="row text-left mt-5 formDiv">
+  <div class="col-md-12">
+    <ng-container *ngIf="questions && questions.length;else loading">
+      <div class="card shadow-z-1 m-0">
+        <div class="card-header card-bordered pb-3">
+          <div class="row">
+            <div class="col-md-4 col-sm-12 m-auto" *ngIf="organization?.logo">
+              <img
+                class="img-thumbnail rounded-circle"
+                style="height: 150px !important;"
+                width="150px"
+                [lazyLoad]="_organization.imageEndpointUrl + organization?.logo"
+              />
+            </div>
+            <div class="col-md-4 col-sm-12 text-center">
+              <h3>
+                {{ _translate.currentLang == "en" ? organization?.english_name :
+                _translate.currentLang == "ps" ? organization?.pashto_name :
+                organization?.dari_name }}
+              </h3>
+              <h4>
+                {{ _translate.currentLang == "en" ? department?.english_name :
+                _translate.currentLang == "ps" ? department?.pashto_name :
+                department?.dari_name }}
+              </h4>
+              <h2 class="mt-4">
+                <!-- {{ form_info?.name }} -->
+                {{ _translate.currentLang == "en" ? form_info?.english_name :
+                _translate.currentLang == "ps" ? form_info?.pashto_name :
+                form_info?.dari_name }}
+              </h2>
+            </div>
+            <div
+              class="col-md-4 col-sm-12 m-auto text-right"
+              *ngIf="department?.logo"
+            >
+              <img
+                class="img-thumbnail rounded-circle"
+                style="height: 150px !important;"
+                width="150px"
+                [lazyLoad]="_organization.imageEndpointUrl + department?.logo"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="card-content">
+          <app-application-form
+            *ngIf="questions"
+            [formMode]="'create'"
+            [questions]="questions"
+            (result)="addApplicationForm($event)"
+            [isSubmitting]="isSubmitting"
+            [errors]="error"
+            [is_center_required]="is_center_required"
+            [centers] = "centers"
+          ></app-application-form>
+        </div>
+      </div>
+
+    
+    </ng-container>
+    <ng-container>
+      <ng-template #loading>
+        <app-loader
+          [template]="'table'"
+          [isLoading]="isLoading"
+          [count]="3"
+        ></app-loader>
+      </ng-template>
+    </ng-container>
+  </div>
+</div>
+<ngx-spinner></ngx-spinner>

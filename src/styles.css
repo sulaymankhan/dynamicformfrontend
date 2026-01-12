@@ -1,0 +1,61 @@
+/* You can add global styles to this file, and also import other style files */
+@font-face {
+  font-family: "Bahij Halvetica";
+  src: url(./assets/fonts/bahij_helvetica_neue_bold_by_bahijvirtualacademy-dammcmt_0.ttf) format("truetype");
+  font-style: bold;
+}
+
+@font-face {
+  font-family: "Bahij Halvetica";
+  src: url(./assets/fonts/Bahij_Helvetica_Neue-Light_1.ttf) format("truetype");
+  font-style: lighter;
+}
+
+@font-face {
+  font-family: "Bahij Halvetica";
+  src: url(./assets/fonts/bahij_helvetica_neue_roman_by_bahijvirtualacademy-dammd50_0.ttf) format("truetype");
+  font-style: normal;
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-size: 16px;
+  font-family: 'Bahij Halvetica', 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif !important;
+}
+.custom-select{
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  padding-left: 1.5rem!important;
+  font-size: .875rem;
+  height: auto!important;
+}
+
+.digital-background{
+  background-image: url('/assets/img/bg.jpg') !important;
+  width: 100%;
+  height: 100vh;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-color:#002046;
+}
+
+.digital-background-menu{
+  background-image: url('/assets/img/menu_bg.jpg') !important;
+  height: 100vh;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  opacity: 1!important;
+  background-color:#002046;
+}
+.app-sidebar .navigation li > a, .off-canvas-sidebar .navigation li > a{
+  color:white !important;
+  font-family: "Bahij Halvetica";
+  font-weight: bolder;
+}
+.btn-primary{
+  color:white !important;
+}

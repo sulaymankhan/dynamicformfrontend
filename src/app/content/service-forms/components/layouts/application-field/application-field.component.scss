@@ -1,0 +1,56 @@
+
+//temporary fonts
+@import url('https://fonts.googleapis.com/css2?family=Lateef&display=swap');
+
+label{
+    font-family: 'Lateef', cursive;
+    font-weight: 800;
+    font-size: 20px;
+    font-style: normal;
+   
+}
+.dateButton{
+    font-family: 'Lateef', cursive;
+    font-weight: 800;
+    font-size: 15px;
+    font-style: normal;
+  
+    border-radius: 3%;
+    color:black;
+}
+small{
+    font-weight: 600;
+    font-size: 17px;
+}
+
+image-cropper {
+    height: 225px!important;
+    width: 200px!important;
+    border:1px dashed grey;
+
+  }
+  
+  /* The grid: Four equal columns that floats next to each other */
+.column {
+    float: left;
+    width: 25%;
+    padding: 10px;
+  }
+  
+  /* Style the images inside the grid */
+  .column img {
+    cursor: pointer;
+    width: 120px;
+    height: 100px;
+    // padding-right: 5px; ;
+  }
+  
+  .column img:hover {
+    opacity: 1;
+  }
+
+  .deleteUploaded{
+      color: white !important;
+      font-family: "Bahij Halvetica";
+      font-size: 12px;
+  }

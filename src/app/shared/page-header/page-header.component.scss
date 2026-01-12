@@ -1,0 +1,38 @@
+// @import "import";
+
+$page-title-header-padding: 1.5rem;
+$page-title-header-bottom-padding: 1rem;
+
+:host {
+  margin-bottom: $page-title-header-padding;
+  display: block;
+}
+
+.header-body {
+  padding-top: $page-title-header-padding;
+  padding-bottom: $page-title-header-bottom-padding;
+  font-family: "Bahij Halvetica";
+  border-bottom: 1px solid #869ab8;
+}
+
+.pretitle {
+  color: #869ab8;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  margin-bottom: 0;
+}
+
+.subtitle {
+  color: #869ab8;
+}
+
+[dir="rtl"] .pretitle {
+  text-align: right;
+}
+
+.title.pretitle{
+  font-family: 'Bahij Halvetica';
+  padding-bottom: 10px;
+}

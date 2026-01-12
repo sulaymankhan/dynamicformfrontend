@@ -1,0 +1,288 @@
+<app-page-header pre="Dashboard" title="System Dashboard"> </app-page-header>
+<div class="container-fluid">
+  <ng-container>
+    <!-- General statistics -->
+    <div class="row">
+      <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+       <a [routerLink]="['/organizations']">
+        <div class="card" style="border: 1px solid rgb(214, 214, 214);">
+          <div class="card-body">
+            <h5 class="text-muted">{{'Total Organizations' | translate}}</h5>
+            <div class="metric-value d-inline-block">
+              <h1 class="mb-1">{{org_count}}</h1>
+            </div>
+            <div
+              class="metric-label d-inline-block float-right text-primary font-weight-bold"
+            >
+              <span><i class="fa fa-fw fa-arrow-up"></i></span
+              ><span>1.86%</span>
+            </div>
+          </div>
+          <div class="text-center" id="canvas1">
+            <span><i class="fa fa-sitemap fa-5x mt-3"></i></span>
+          </div>
+        </div>
+       </a>
+      </div>
+      <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+          <a [routerLink]="['/departments']">
+            <div class="card" style="border: 1px solid rgb(214, 214, 214);">
+              <div class="card-body">
+                <h5 class="text-muted">{{'Total Departments' | translate}}</h5>
+                <div class="metric-value d-inline-block">
+                  <h1 class="mb-1">{{dep_count}}</h1>
+                </div>
+                <div
+                  class="metric-label d-inline-block float-right text-primary font-weight-bold"
+                >
+                  <span><i class="fa fa-fw fa-arrow-up"></i></span
+                  ><span>2.86%</span>
+                </div>
+              </div>
+              <div class="text-center" id="canvas2">
+                <i class="fa fa-building-o fa-5x mt-3" aria-hidden="true"></i>
+              </div>
+            </div>
+          </a>
+      </div>
+      <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <a [routerLink]="['/services']">
+          <div class="card" style="border: 1px solid rgb(214, 214, 214);">
+            <div class="card-body">
+              <h5 class="text-muted">{{'Total Services' | translate}}</h5>
+              <div class="metric-value d-inline-block">
+                <h1 class="mb-1">{{ser_count}}</h1>
+              </div>
+              <div
+                class="metric-label d-inline-block float-right text-primary font-weight-bold"
+              >
+              <span><i class="fa fa-fw fa-arrow-up"></i></span>
+                <span>4.66%</span>
+              </div>
+            </div>
+            <div class="text-center" id="canvas3">
+              <span><i class="fa fa-server fa-5x mt-3"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <a [routerLink]="['/forms']">
+          <div class="card" style="border: 1px solid rgb(214, 214, 214);">
+            <div class="card-body">
+              <h5 class="text-muted">{{'Total Forms' | translate}}</h5>
+              <div class="metric-value d-inline-block">
+                <h1 class="mb-1">{{form_count}}</h1>
+              </div>
+              <div
+                class="metric-label d-inline-block float-right text-primary font-weight-bold"
+              >
+              <span><i class="fa fa-fw fa-arrow-up"></i></span>
+                <span>5.00%</span>
+              </div>
+            </div>
+            <div class="text-center" id="canvas4">
+              <span><i class="fa fa-list-alt fa-5x mt-3"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <!-- organization statistics section -->
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-lg-12">
+        <div class="card">
+          <div class="card-block table-border-style">
+            <div class="table-responsive">
+              <table class="table table-styling">
+                <thead>
+                  <tr class="table-primary">
+                    <th>#</th>
+                    <th>{{'Organization Name' | translate}}</th>
+                    <th>{{'Departments' | translate}}</th>
+                    <th>{{'Users' | translate}}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let org of org_dep; let i=index">
+                    <th scope="row">{{i+1}}</th>
+                    <td> {{getOrgName(org.organization)}}</td>
+                    <td>{{org.departments}}</td>
+                    <td>{{org.users}}</td>
+                  </tr>
+             
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- the application section -->
+    <div class="row">
+      <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
+        <div class="card border-3 border-top border-top-primary">
+          <div class="card-body">
+            <h5 class="text-muted">{{'Total Applications' | translate}}</h5>
+            <div class="metric-value d-inline-block">
+              <h1 class="mb-1">{{app_count}}</h1>
+            </div>
+            <div
+              class="metric-label d-inline-block float-right text-primary font-weight-bold"
+            >
+              <span
+                class="icon-circle-small icon-box-xs text-primary bg-success-light"
+                ><i class="fa fa-fw fa-arrow-up"></i></span
+              ><span class="ml-1">5.0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
+        <div class="card border-3 border-top border-top-primary">
+          <div class="card-body">
+            <h5 class="text-muted">{{'Total Processes' | translate}}</h5>
+            <div class="metric-value d-inline-block">
+              <h1 class="mb-1">{{proc_count}}</h1>
+            </div>
+            <div
+              class="metric-label d-inline-block float-right text-primary font-weight-bold"
+            >
+              <span
+                class="icon-circle-small icon-box-xs text-primary bg-success-light"
+                ><i class="fa fa-fw fa-arrow-up"></i></span
+              ><span class="ml-1">10%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
+        <div class="card border-3 border-top border-top-primary">
+          <div class="card-body">
+            <h5 class="text-muted">{{'Total Notes' | translate}}</h5>
+            <div class="metric-value d-inline-block">
+              <h1 class="mb-1">{{note_count}}</h1>
+            </div>
+            <div
+              class="metric-label d-inline-block float-right text-primary font-weight-bold"
+            >
+              <span
+                class="icon-circle-small icon-box-xs text-primary bg-success-light"
+                ><i class="fa fa-fw fa-arrow-up"></i></span
+              ><span class="ml-1">5%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
+        <div class="card border-3 border-top border-top-primary">
+          <div class="card-body">
+            <h5 class="text-muted">{{'Finished Applications' | translate}}</h5>
+            <div class="metric-value d-inline-block">
+              <h1 class="mb-1">{{finish_count}}</h1>
+            </div>
+            <div
+              class="metric-label d-inline-block float-right text-primary font-weight-bold"
+            >
+              <span
+                class="icon-circle-small icon-box-xs text-primary bg-danger-light bg-danger-light"
+                ><i class="fa fa-fw fa-arrow-down"></i></span
+              ><span class="ml-1">4%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+      <!-- Form statistics section -->
+      <div class="row">
+        <div class="col-md-12 col-sm-12 col-lg-12">
+          <div class="card">
+            <div class="card-block table-border-style">
+              <div class="table-responsive">
+                <table class="table table-styling">
+                  <thead>
+                    <tr class="table-primary" class="text-center">
+                      <th>#</th>
+                      <th>{{'Form Name' | translate}}</th>
+                      <th>{{'Submitted Applications' | translate}}</th>
+                      <th>{{'Finished Applications' | translate}}</th>
+                      <th>{{'UnFinished Applications' | translate}}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let f of form_app; let i=index" class="text-center">
+                      <th scope="row">{{i+1}}</th>
+                      <td> {{f.forms[i].name}}</td>
+                      <td>{{f.applications}}</td>
+                      <td>{{f.finished_apps}}</td>
+                      <td>{{f.unfinished_apps}}</td>
+                    </tr>
+               
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      
+    <!-- general report generation  -->
+    <div class="row">
+      <div class="col-xl-4 col-md-6">
+        <div class="card border-3 border-top border-top-primary">
+          <div class="card-block text-center">
+            <h6 class="m-b-15 mt-3 mb-2 font-weight-bold">{{'Project Report' |translate}}</h6>
+            <div class="risk-rate">
+              <div class="pt-2 pb-2">
+                <img
+                  src="../../assets/img/gallery/807.gif"
+                  alt="generate project report"
+                />
+              </div>
+  
+              <span class="mt-2 mb-2"><b>100%</b></span>
+            </div>
+            <h6 class="m-b-10 m-t-10">{{'PDF' | translate}}</h6>
+  
+            <div class="col m-t-15">
+              <h6 class="text-muted">{{'Created' | translate}}  <span> 30th Sep </span></h6>
+              <!-- <h6>30th Sep</h6> -->
+            </div>
+          </div>
+        </div>
+        <a class="btn btn-info btn-block" >{{'Generate Overall report' | translate}}</a>
+        <!-- <button class="btn btn-info btn-block">Download Overall Report</button> -->
+      </div>
+      <div class="col-xl-8 col-md-6">
+        <div class="card border-3 border-top border-top-primary">
+          <div class="card-block text-center">
+            <h6 class="m-b-15 mt-3 mb-2 font-weight-bold">{{'Submitted Applications' | translate}}</h6>
+            <ngx-charts-gauge
+           
+            [results]="salesData"
+            [max] = "maxValue"
+            [legendTitle]="'days' | translate"
+            [yAxisLabel]="'submissions' | translate"
+            [legend]="true"
+            [showXAxisLabel]="false"
+            [showYAxisLabel]="true"
+            [xAxis]="true"
+            [yAxis]="true"
+            [gradient]="true">
+            </ngx-charts-gauge>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+  </ng-container>
+</div>

@@ -1,0 +1,35 @@
+
+    <!--
+            <div *ngIf="showDatePicker" style="z-index: 1" >
+        <input type="text" [formControlName]="question.name"
+         class="form-control datepicker" ngbDatepicker aria-describedby="button-addon3" #startDate="ngbDatepicker" autocomplete="off" (click)="startDate.open()" />
+    </div>
+    -->
+    <div class="row">
+        <div class="col-md-1">
+            <i class="fa fa-calendar fa-2x mt-3"></i>
+        </div>
+        <div class="col-md-4">
+            <label>{{'year'|translate}}</label>
+            <ng-select [(ngModel)]="selectedYear" (change)="setDays()" name="year">
+                <ng-option *ngFor="let y of years" [value]="y">{{y}}</ng-option>
+             </ng-select>
+        </div>
+        <div class="col-md-3">
+            <label>{{'month'|translate}}</label>
+            <ng-select [(ngModel)]="selectedMonth" (change)="setDays()" name="month">
+                <ng-option *ngFor="let m of months" [value]="m">{{m}}</ng-option>
+             </ng-select>
+        </div>
+        <div class="col-md-4">
+            <label>{{'day'|translate}}</label>
+            <ng-select [(ngModel)]="selectedDay" name="day" (change)="setSelectedDay()">
+                <ng-option *ngFor="let d of days" [value]="d">{{d}}</ng-option>
+             </ng-select>
+        </div>
+    </div>
+
+
+<!-- <div *ngIf="showDatePicker" style="z-index: 1">
+    <input type="text" [formControlName]="question.name" class="form-control datepicker" ngbDatepicker aria-describedby="button-addon3" #startDate="ngbDatepicker" autocomplete="off" (click)="startDate.open()" />
+</div> -->

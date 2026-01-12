@@ -1,0 +1,24 @@
+<app-breadcrum [items]="breadcrum" class="no-margin"></app-breadcrum>
+<!-- Basic form layout section start -->
+<section id="horizontal-form-layouts">
+  <div class="row text-left">
+    <div class="col-md-12">
+      <div class="card shadow-z-1">
+        <div class="card-header card-bordered pb-3">
+          <div class="card-header card-bordered pb-3">
+              {{ "Organization Info" | translate }}
+          </div>
+        </div>
+        <div class="card-content">
+          <app-organization-form
+            *ngIf="organization"
+            [formMode]="'edit'"
+            (result)="updateOrganization($event)"
+            [formValue]="organization"
+            [isSubmitting]="isSubmitting"
+          ></app-organization-form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

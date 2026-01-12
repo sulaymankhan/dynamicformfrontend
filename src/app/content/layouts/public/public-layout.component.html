@@ -1,0 +1,37 @@
+
+<div
+  #wrapper
+  class="wrapper"
+  [ngClass]="{
+    'nav-collapsed': iscollapsed && _config.isSideMenuVisible,
+    'menu-collapsed': iscollapsed && _config.isSideMenuVisible,
+    'sidebar-sm': isSidebar_sm && _config.isSideMenuVisible,
+    'sidebar-lg': isSidebar_lg && _config.isSideMenuVisible
+  }"
+  [dir]="direction"
+>
+  <div
+  *ngIf="_config.isSideMenuVisible"
+    #appSidebar
+    appSidebar
+    class="app-sidebar digital-background-menu"
+    (toggleHideSidebar)="toggleHideSidebar($event)"
+    [ngClass]="{ 'hide-sidebar': hideSidebar }"
+    data-active-color="white"
+
+  >
+    <app-sidebar [isPublic]="true" ></app-sidebar>
+    <div class="digital-background-menu" #sidebarBgImage></div>
+  </div>
+  <app-publicnavbar (toggleHideSidebar)="toggleHideSidebar($event)"  *ngIf="_config.isSideMenuVisible"></app-publicnavbar>
+
+  <div [ngClass]="_config.main_panel_class" >
+    <div class="main-content">
+      <div class="content-wrapper">
+        <div class="container-fluid">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,683 @@
+<div class="modal-body" dir="{{getDirection}}">
+  <aw-wizard #wizard navBarLayout="large-empty-symbols" navigateBackward="deny">
+    <aw-wizard-step
+      [stepTitle]="'Field' | translate"
+      [navigationSymbol]="{ symbol: '&#xf13b;', fontFamily: 'FontAwesome' }"
+    >
+      <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-body">
+          <h4 class="form-section p-1">
+            <app-icon [icon]="icons.contact" class="mr-2"></app-icon>
+            <span class="fieldHeader">
+              {{ "Field type and width" | translate }}
+            </span>
+          </h4>
+          <div class="row ml-0 mr-0">
+            <div class="col-md-6">
+              <div class="form-group mb-2">
+                <span for="country">{{ "Field type" | translate }}</span>
+                <ng-select
+                  [items]="types"
+                  class="text-capitalize"
+                  bindLabel="label"
+                  bindValue="value"
+                  [searchable]="true"
+                  
+                  (change) = "checkType($event)"
+                  placeholder="{{ 'Field type' | translate }}"
+                  formControlName="type"
+                >
+                </ng-select>
+                <small
+                  [hidden]="
+                    form.controls.type.valid || form.controls.type.untouched
+                  "
+                  class="text-danger"
+                >
+                  {{ "Field type is required" | translate }}
+                </small>
+              </div>
+            </div>
+            <div class="col-md-3" *ngIf="countryFlag">
+              <div class="form-group mb-2 text-center">
+                <label for="country">{{ "Country List" | translate }}</label>
+                <br>
+               <input type="checkbox" class="form-control" (change)="cheangeState($event)" formControlName="country" id="">
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <span for="column_width">{{
+                  "Column width" | translate
+                }}</span>
+                <input
+                  type="text"
+                  id="column_width"
+                  class="form-control"
+                  formControlName="column_width"
+                  placeholder="{{ 'Column width' | translate }} (1 - 12)"
+                  [(ngModel)]="colLen"
+                />
+
+                <small
+                *ngIf="colLen < 0 || colLen > 12"
+                class="text-danger"
+              >
+                {{ "Allwed value (1 - 12)" | translate }}
+              </small>
+                <small
+                  [hidden]="
+                    form.controls.column_width.valid ||
+                    form.controls.column_width.untouched
+                  "
+                  class="text-danger"
+                >
+                  {{ "Column width is required" | translate }}
+                </small>
+              </div>
+            </div>
+         
+          </div>
+
+          <h4 class="form-section p-1">
+            <app-icon [icon]="icons.language" class="mr-2"></app-icon>
+            <span class="fieldHeader">
+              {{ "Name" | translate }}
+            </span>
+          </h4>
+          <div class="row ml-0 mr-0">
+            <div class="col-md-4">
+              <div class="form-group mb-2">
+                <span for="label_en">{{ "English" | translate }}</span>
+                <input
+                  type="text"
+                  id="label_en"
+                  class="form-control"
+                  formControlName="label_en"
+                  placeholder="{{ 'English' | translate }}"
+                  name="label_en"
+                />
+                <small
+                  [hidden]="
+                    form.controls.label_en.valid ||
+                    form.controls.label_en.untouched
+                  "
+                  class="text-danger"
+                >
+                  {{ "Name in English is required" | translate }}
+                </small>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group mb-2">
+                <span for="label_ps">{{ "Pashto" | translate }}</span>
+                <input
+                  type="text"
+                  id="label_ps"
+                  class="form-control"
+                  formControlName="label_ps"
+                  placeholder="{{ 'Pashto' | translate }}"
+                  name="label_ps"
+                />
+                <small
+                  [hidden]="
+                    form.controls.label_ps.valid ||
+                    form.controls.label_ps.untouched
+                  "
+                  class="text-danger"
+                >
+                  {{ "Name in Pashto is required" | translate }}
+                </small>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group mb-2">
+                <span for="label_fa">{{ "Dari" | translate }}</span>
+                <input
+                  type="text"
+                  id="label_fa"
+                  class="form-control"
+                  formControlName="label_fa"
+                  placeholder="{{ 'Dari' | translate }}"
+                  name="label_fa"
+                />
+                <small
+                  [hidden]="
+                    form.controls.label_fa.valid ||
+                    form.controls.label_fa.untouched
+                  "
+                  class="text-danger"
+                >
+                  {{ "Name in Dari is required" | translate }}
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+      <!-- option section -->
+      <ng-container *ngIf="areOptionsAvailable">
+        <div class="form-body margin-bottom-black pb-4">
+          <h4 class="form-section p-1 custom-form-section">
+            <app-icon [icon]="icons.options" class="mr-2"></app-icon>
+            <span class="fieldHeader">
+              {{ "Options" | translate }}
+            </span>
+          </h4>
+            
+              <form [formGroup]="optionForm">
+                <div class="row ml-0 mr-0" >
+                <div class="col-md-3">
+                  <div class="form-group mb-2">
+                    <span for="label_en">{{
+                      "Label in English" | translate
+                    }}</span>
+                    <input
+                      type="text"
+                      id="label_en"
+                      class="form-control"
+                      [(ngModel)]="optionFormGroup.label_en"
+                      formControlName="label_en"
+                      required
+                      placeholder="{{ 'Label in English' | translate }}"
+                    />
+                    <small
+                      [hidden]="optionForm.controls.label_en.valid || optionForm.controls.label_en.untouched"
+                      class="text-danger"
+                    >
+                      {{ "Label in English" | translate }}
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="form-group mb-2">
+                    <span for="label_ps">{{
+                      "Label in Pashto" | translate
+                    }}</span>
+                    <input
+                      type="text"
+                      id="label_ps"
+                      class="form-control"
+                      [(ngModel)]="optionFormGroup.label_ps"
+                      formControlName="label_ps"
+                      required
+                      placeholder="{{ 'Label in Pashto' | translate }}"
+                    />
+                    <small
+                      [hidden]="optionForm.controls.label_ps.valid || optionForm.controls.label_ps.untouched"
+                      class="text-danger"
+                    >
+                      {{ "Label in Pashto" | translate }}
+                    </small>
+                  </div>
+                </div>
+
+
+                <div class="col-md-3">
+                  <div class="form-group mb-2">
+                    <span for="label_fa">{{ "Label in Dari" | translate }}</span>
+                    <input
+                      type="text"
+                      id="label_fa"
+                      class="form-control"
+                      [(ngModel)]="optionFormGroup.label_fa"
+                    formControlName="label_fa"
+                      required
+                      placeholder="{{ 'Label in Dari' | translate }}"
+                    />
+                    <small
+                      [hidden]="optionForm.controls.label_fa.valid || optionForm.controls.label_fa.untouched"
+                      class="text-danger"
+                    >
+                      {{ "Label in Dari" | translate }}
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="form-group mb-2">
+                    <span for="value">{{ "Value" | translate }}</span>
+                    <input
+                      type="text"
+                      id="value"
+                      class="form-control"
+                      [(ngModel)]="optionFormGroup.value"
+                      formControlName="value"
+                      required
+                      placeholder="{{ 'Value' | translate }}"
+                    />
+                    <small
+                      [hidden]="optionForm.controls.value.valid || optionForm.controls.value.untouched"
+                      class="text-danger"
+                    >
+                      {{ "Value" | translate }}
+                    </small>
+                  </div>
+                </div>
+              
+          </div>
+        </form>
+
+          <!-- <div class="row ml-0 mr-0" >
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label for="label_en">{{
+                  "Label in English" | translate
+                }}</label>
+                <input
+                  type="text"
+                  id="label_en"
+                  class="form-control"
+                  [(ngModel)]="optionFormGroup.label_en"
+                  #label_en="ngModel"
+                  required
+                  placeholder="{{ 'Label in English' | translate }}"
+                />
+                <small
+                  [hidden]="label_en.valid || label_en.untouched"
+                  class="text-danger"
+                >
+                  {{ "Label in English" | translate }}
+                </small>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label for="label_ps">{{
+                  "Label in Pashto" | translate
+                }}</label>
+                <input
+                  type="text"
+                  id="label_ps"
+                  class="form-control"
+                  [(ngModel)]="optionFormGroup.label_ps"
+                  #label_ps="ngModel"
+                  required
+                  placeholder="{{ 'Label in Pashto' | translate }}"
+                />
+                <small
+                  [hidden]="label_ps.valid || label_ps.untouched"
+                  class="text-danger"
+                >
+                  {{ "Label in Pashto" | translate }}
+                </small>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label for="label_fa">{{ "Label in Dari" | translate }}</label>
+                <input
+                  type="text"
+                  id="label_fa"
+                  class="form-control"
+                  [(ngModel)]="optionFormGroup.label_fa"
+                  #label_fa="ngModel"
+                  required
+                  placeholder="{{ 'Label in Dari' | translate }}"
+                />
+                <small
+                  [hidden]="label_fa.valid || label_fa.untouched"
+                  class="text-danger"
+                >
+                  {{ "Label in Dari" | translate }}
+                </small>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label for="value">{{ "Value" | translate }}</label>
+                <input
+                  type="text"
+                  id="value"
+                  class="form-control"
+                  [(ngModel)]="optionFormGroup.value"
+                  #value="ngModel"
+                  required
+                  placeholder="{{ 'Value' | translate }}"
+                />
+                <small
+                  [hidden]="value.valid || value.untouched"
+                  class="text-danger"
+                >
+                  {{ "Value" | translate }}
+                </small>
+              </div>
+            </div>
+          </div> -->
+          <div class="text-center mt-4">
+            <button
+              type="button"
+              uiSref="work"
+              class="btn btn-raised btn-secondary"
+              [disabled]="!optionForm.valid || !optionForm.dirty"
+              (click)="addToOptionList()"
+            >
+              <app-icon [icon]="icons.add" class="mr-2"> </app-icon>
+              {{ "Add" | translate }}
+            </button>
+          </div>
+        </div>
+
+        
+        <ng-container *ngIf="options && options.length; else loading" >
+          <div style="max-height: 400px;overflow-y: scroll;">
+            <table class="table table-responsive-md text-center mh-100"
+            >
+              <thead>
+                <tr>
+                  <th
+                    class="border-0 font-small-1 font-weight-bolder text-secondary text-uppercase"
+                    *ngFor="let header of optionHeader"
+                  >
+                    {{ header | translate }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let option of options; let indexOfelement = index"
+                  class="handle font-small-2"
+                >
+                  <th>
+                    {{ option.label_en }}
+                  </th>
+                  <td>
+                    {{ option.label_ps }}
+                  </td>
+                  <td>
+                    {{ option.label_fa }}
+                  </td>
+                  <td>
+                    {{ option.id }}
+                  </td>
+                  <td>
+                    <span class="d-inline-block"
+                      ><app-icon
+                        [icon]="icons.delete"
+                        style="cursor: pointer"
+                        class="mr-3 text-danger"
+                        (click)="deleteOption(indexOfelement)"
+                      ></app-icon
+                    ></span>
+                    <span class="d-inline-block"
+                    ><app-icon
+                      [icon]="icons.edit"
+                      style="cursor: pointer"
+                      class="mr-3 text-info"
+                      (click)="updateOption(option,indexOfelement)"
+                    ></app-icon
+                  ></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ng-container>
+      </ng-container>
+         <!-- instruction section -->
+         <ng-container *ngIf="instructionFlag">
+          <div class="form-body margin-bottom-black pb-4">
+            <h4 class="form-section p-1 custom-form-section">
+              <app-icon [icon]="icons.options" class="mr-2"></app-icon>
+              {{ "Instructions" | translate }}
+            </h4>
+            <div class="row ml-0 mr-0" >
+              <div class="col-md-12">
+                <div class="form-group mb-2">
+                  <label for="label_en">{{ "English" | translate }}</label>
+                  <angular-editor [placeholder]="'Enter text here...'" [(ngModel)]="InstructionsEn"></angular-editor>
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-group mb-2">
+                  <label for="label_ps">{{ "Pashto" | translate }}</label>
+                  <angular-editor [placeholder]="'Enter text here...'" [(ngModel)]="InstructionsPs"></angular-editor>
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-group mb-2">
+                  <label for="label_fa">{{ "Dari" | translate }}</label>
+                  <angular-editor [placeholder]="'Enter text here...'|translate" [(ngModel)]="InstructionsFa"></angular-editor>
+                </div>
+              </div>
+            </div>
+          </div>
+      
+        </ng-container>
+      <div class="form-group text-right mt-4">
+        <button
+          type="button"
+          uiSref="work"
+          class="btn btn-raised btn-primary mr-1"
+          [disabled]="form.invalid || (formMode == 'create' ? !form.dirty : '') || colLen < 0 || colLen > 12"
+          (click)="next()"
+        >
+          <span [hidden]="formMode == 'edit' && !form.dirty"
+            >{{ getActionButtonText | translate }} &</span
+          >
+          {{ "next" | translate }}
+          <app-icon [icon]="icons.chevronRight" class="ml-1"> </app-icon>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-raised btn-primary ml-1"
+          (click)="close()"
+        >
+          {{ "Close" | translate }}
+          <app-icon [icon]="icons.close" class="ml-1"> </app-icon>
+        </button>
+      </div>
+
+   
+
+    </aw-wizard-step>
+    <!-- validation section -->
+    <aw-wizard-step
+      [stepTitle]="'Validations' | translate"
+      [navigationSymbol]="{ symbol: '&#xf06a;', fontFamily: 'FontAwesome' }"
+    >
+      <ng-container *ngIf="error">
+        <small class="text-danger">
+          {{ error.error.message }}
+        </small>
+      </ng-container>
+      <ng-container>
+        <div class="form-body margin-bottom-black pb-4">
+          <h4 class="form-section p-1 custom-form-section">
+            <app-icon [icon]="icons.exclamation" class="mr-2"></app-icon>
+            <span class="fieldHeader">
+              {{ "Rule" | translate }}
+            </span>
+          </h4>
+        
+          <div class="row ml-0 mr-0">
+            <div class="col-md-5">
+              <div class="form-group mb-2">
+                <label for="name">{{ "Validation rule" | translate }}</label>
+                <ng-select
+                  [items]="rules"
+                  class="text-capitalize"
+                  bindLabel="label"
+                  bindValue="value"
+                  [searchable]="true"
+                  (change)="validationTypeChange($event)"
+                  placeholder="{{ 'Validation rule' | translate }}"
+                  [(ngModel)]="ruleFormGroup.name"
+                  #ruleName="ngModel"
+                >
+                </ng-select>
+                <small
+                  [hidden]="ruleName.valid || ruleName.untouched"
+                  class="text-danger"
+                >
+                  {{ "Rule" | translate }} {{ "is required" | translate }}
+                </small>
+              </div>
+            </div>
+            <div
+              class="col-md-6"
+              *ngIf="ruleFormGroup.name == 'min' || ruleFormGroup.name == 'max'"
+            >
+              <div class="form-group mb-2">
+                <label for="label_en">{{
+                  "Condition value" | translate
+                }}</label>
+                <input
+                  type="text"
+                  id="label_en"
+                  class="form-control"
+                  [(ngModel)]="ruleFormGroup.value"
+                  #ruleValue="ngModel"
+                  placeholder="{{ 'Condition value' | translate }}"
+                />
+                <small
+                  [hidden]="ruleValue.valid || ruleValue.untouched"
+                  class="text-danger"
+                >
+                  {{ "Value" | translate }} {{ "is required" | translate }}
+                </small>
+              </div>
+            </div>
+            <!-- API VALIDATION PART -->
+            <div
+              class="col-md-6"
+              *ngIf=" ruleFormGroup.name =='validation_api'"
+            >
+              <div class="form-group mb-2">
+                <label for="label_en">{{
+                  "API Link" | translate
+                }}</label>
+                <input
+                  type="text"
+                  id="label_en"
+                  class="form-control"
+                  [(ngModel)]="ruleFormGroup.value"
+                  #apiLink="ngModel"
+                  placeholder="{{'API Link' | translate}}"
+                />
+                <small
+                  [hidden]="apiLink.valid || apiLink.untouched"
+                  class="text-danger"
+                >
+                  {{ "Value" | translate }} {{ "is required" | translate }}
+                </small>
+              </div>
+            </div>
+            <div
+              class="col-md-12"
+              *ngIf=" ruleFormGroup.name =='validation_api'"
+            >
+              <div class="form-group mb-2">
+                <label for="label_en">{{
+                  "API Parameter" | translate
+                }}</label>
+                <input
+                  type="text"
+                  id="label_en"
+                  class="form-control"
+                  [(ngModel)]="parameterValue"
+                  #parameter="ngModel"
+                  placeholder="{{ 'API Parameter' | translate }}"
+                />
+                <small
+                  [hidden]="parameter.valid || parameter.untouched"
+                  class="text-danger"
+                >
+                  {{ "Value" | translate }} {{ "is required" | translate }}
+                </small>
+              </div>
+            </div>
+
+            <!-- required if part -->
+            <div class="col-md-4" *ngIf="ruleFormGroup.name == 'required_if'">
+              <div class="form-group mb-2">
+                <label for="required_if">{{ "Select Field" | translate }}</label>
+              
+                <ng-select (change)="getFieldValues($event)">
+                  <ng-option *ngFor="let ff of formFields" [value]="ff.name"  
+                   >{{ff.label_en}}</ng-option>
+               </ng-select>
+
+              </div>
+            </div>
+
+            <div class="col-md-3" *ngIf="ruleFormGroup.name == 'required_if'">
+              <div class="form-group mb-2">
+                <label for="required_if">{{ "Select Value" | translate }}</label>
+                <ng-select (change)="getSelectedFieldValue($event)">
+                  <ng-option *ngFor="let fv of selectedField" [value]="fv.value">{{fv.label_en}}</ng-option>
+               </ng-select>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-4">
+            <button
+              type="button"
+              uiSref="work"
+              class="btn btn-raised btn-secondary"
+              (click)="addToValidationList()"
+            >
+              <app-icon [icon]="icons.add" class="mr-2"> </app-icon>
+              {{ "Add" | translate }}
+            </button>
+          </div>
+        </div>
+        <ng-container *ngIf="validations && validations.length">
+          <table class="table table-responsive-md text-center">
+            <thead>
+              <tr>
+                <th
+                  class="border-0 font-small-1 font-weight-bolder text-secondary text-uppercase"
+                  *ngFor="let header of ruleHeader"
+                >
+                  {{ header | translate }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="
+                  let validation of validations;
+                  let indexOfelement = index
+                "
+                class="handle font-small-2"
+              >
+                <th>
+                  {{ validation.name }}
+                </th>
+                <td>
+                  {{ validation.name === 'required'?'required':validation.value }}
+                </td>
+                <td>
+                  <span class="d-inline-block"
+                    ><app-icon
+                      [icon]="icons.delete"
+                      style="cursor: pointer"
+                      class="mr-3 text-danger"
+                      (click)="deleteValidation(indexOfelement, validation.id)"
+                    ></app-icon
+                  ></span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
+      </ng-container>
+      <div class="form-group text-right mt-4">
+        <button
+          type="button"
+          class="btn btn-raised btn-primary"
+          (click)="close()"
+        >
+          {{ "Close" | translate }}
+          <app-icon [icon]="icons.close" class="ml-1"> </app-icon>
+        </button>
+        
+      </div>
+    </aw-wizard-step>
+  </aw-wizard>
+</div>

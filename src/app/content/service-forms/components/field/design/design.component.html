@@ -1,0 +1,104 @@
+<div class="col-md-auto" style="font-family: Bahij Halvetica">
+
+<app-breadcrum [items]="breadcrum" [links]="links" class="no-margin" >
+  <button style="width: 25%;float: left;font-weight : 800;font-size: 12px; font-style: normal;" class="btn btn-outline-info"
+    (click)="t.select('tab-process')">{{'Processes' | translate }}</button>
+</app-breadcrum>
+
+<ngb-tabset #t="ngbTabset">
+  <ngb-tab id="tab-fields" title="{{'Fields' | translate }}">
+    <ng-template ngbTabContent>
+      <!-- <app-page-header> -->
+        <ng-container page-tools>
+          <a class="btn btn-secondary btn-raised" (click)="openAddFieldModal()">
+            <app-icon [icon]="icons.add" class="mr-1"></app-icon>
+            {{ "Add field" | translate }}
+          </a>
+        </ng-container>
+      <!-- </app-page-header> -->
+      <div class="container-fluid">
+        <div class="card shadow-z-1">
+          <div class="card-header card-bordered pb-3">
+            <span class="card-title" id="horz-layout-basic">{{ "Fields by order for form" | translate}}</span>
+              <span *ngIf="form">({{ form?.name }})</span><br>
+              <span class="mb-0 mt-2 text-gray small">{{ "Field_table_subtitle" | translate }}</span>
+          </div>
+          <div class="card-body">
+            <ng-container *ngIf="elements && elements.length; else loading">
+              <div cdkDropListGroup class="row">
+                <div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate"
+                  (cdkDropListDropped)="dropListDropped($event)"></div>
+                <div cdkDropList *ngFor="let element of elements" [cdkDropListEnterPredicate]="dropListEnterPredicate"
+                  (cdkDropListDropped)="dropListDropped($event)" class="col-md-{{ element.column_width }}">
+                  <div class="example-box" cdkDrag (cdkDragMoved)="dragMoved($event)">
+
+                    <app-view-form *ngIf="elements" [question]="element" [form]="form" [cFlag]="cFlag"
+                      style="display: block">
+                    </app-view-form>
+                    
+                    <div class="text-right mt-4">
+                      <button type="button" (click)="openEditFieldModal(element)"
+                        class="btn btn-sm btn-raised btn-primary">
+                        <app-icon [icon]="icons.edit" size="sm" class="mr-2">
+                        </app-icon>{{ "Edit" | translate }}
+                      </button>
+                      <button type="button" (click)="deleteConfirmText(element.id)"
+                        class="btn btn-sm btn-raised btn-danger">
+                        <app-icon [icon]="icons.delete" size="sm" class="mr-2">
+                        </app-icon>{{ "Remove" | translate }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right mt-4">
+                <button type="button" (click)="updateFieldOrder()" class="btn btn-raised btn-primary"
+                  [disabled]="!orderChanged">
+                  <app-icon [icon]="icons.save" class="mr-2"> </app-icon>{{ "Save" | translate }}
+                </button>
+              </div>
+            </ng-container>
+            <ng-template #loading>
+              <app-loader [template]="'table'" [isLoading]="isLoading" [count]="3"></app-loader>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ngb-tab>
+  <ngb-tab id="tab-process">
+    <ng-template ngbTabTitle><b>{{'Processes' | translate }}</b> </ng-template>
+    <ng-template ngbTabContent>
+      <!-- <app-page-header pre="Forms" title="Process of form"> -->
+      <!-- <app-page-header> -->
+        <ng-container page-tools>
+          <ul class="nav">
+            <li class="nav-item mr-2" *ngIf="_userService.can('/processes/create')">
+              <a class="btn btn-secondary btn-raised" (click)="openAddProcessModal()">
+                <app-icon [icon]="icons.add" class="mr-1"></app-icon>
+                {{ "Add process" | translate }}
+              </a>
+            </li>
+          </ul>
+        </ng-container>
+      <!-- </app-page-header> -->
+      <div class="container-fluid">
+        <div class="card shadow-z-1">
+          <div class="card-header card-bordered pb-3">
+            <span class="card-title" id="horz-layout-basic">
+              {{ "Process by order for form" | translate}}
+            </span>
+          </div>
+          <div class="card-body" *ngIf="processes && processes.length; else loading">
+            <app-list-process [processes]="processes"></app-list-process>
+            <ng-template #loading>
+              <app-loader [template]="'table'" [isLoading]="isLoading" [count]="3"></app-loader>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ngb-tab>
+</ngb-tabset>
+
+</div>

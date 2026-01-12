@@ -1,0 +1,23 @@
+<div *ngIf="question.options" class="checkboxClass">
+  <form [formGroup]="optionForm">
+    <div class="form-check form-check-inline" *ngFor="let cb of question.options;let i=index">
+      <input
+        class="check-box form-check-input"
+        type="checkbox"
+        [formControlName]="cb.value"
+        (change)="checkboxUpdated()"
+        [value]="cb.value"
+      />
+      <label class="form-check-label" for="{{cb.label_en}}">
+        {{
+        
+        _translate.currentLang == 'en'
+        ? cb.label_en
+        : _translate.currentLang == 'ps'
+        ? cb.label_ps
+        : cb.label_fa
+      }}</label>
+    </div>
+  </form>
+
+</div>

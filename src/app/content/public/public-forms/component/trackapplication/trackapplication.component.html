@@ -1,0 +1,34 @@
+<div class="row mt-5">
+    <div class="col-md-2">
+        <label class="form-label">
+            {{'Applicaion Tracking Details'|translate}}
+        </label>
+       
+    </div>
+    <div class="col-md-10">
+        <form [formGroup]="trackingForm" (ngSubmit)="trackApplication()" >
+            <div class="input-group">
+                <input type="text" class="form-control" formControlName="trackingNumber">
+                <button class="btn btn-outline-secondary" type="submit" >{{"Track"|translate}}</button>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="row mt-5">
+    <div class="col-md-12">
+        <div class="alert alert-danger" *ngIf="errorMessage">
+            {{errorMessage}}
+        </div>
+        <table class="table table-striped" *ngIf="trackingEvents.length > 0">
+            <tr>
+                <th>{{"Date"|translate}}</th>
+                <th>{{"Description"|translate}}</th>
+            </tr>
+            <tr *ngFor="let e of trackingEvents">
+             
+                <td>{{e.date}}</td>
+                <td>{{e.description}}</td>
+            </tr>
+        </table>
+    </div>
+</div>

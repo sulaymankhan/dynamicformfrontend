@@ -1,0 +1,178 @@
+<div class="modal-body">
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-body">
+      
+      <h4 class="form-section p-1">
+        <app-icon [icon]="icons.language" class="mr-2"></app-icon>
+        <span class="fieldHeader">
+          {{ "Name" | translate }}
+       </span>
+      </h4>
+      
+      <div class="row ml-0 mr-0">
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="name_english">{{ "English" | translate }}</span>
+            <small class="text-danger">*</small>
+            <input
+              type="text"
+              id="name_english"
+              class="form-control"
+              formControlName="english_name"
+              placeholder="{{ 'English' | translate }}"
+              name="name_english"
+            />
+            <small
+              [hidden]="
+                form.controls.english_name.valid ||
+                form.controls.english_name.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Name in English is required" | translate }}
+            </small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="name_dari">{{ "Dari" | translate }}</span>
+            <small class="text-danger">*</small>
+            <input
+              type="text"
+              id="name_dari"
+              class="form-control"
+              formControlName="dari_name"
+              placeholder="{{ 'Dari' | translate }}"
+              name="name_dari"
+            />
+            <small
+              [hidden]="
+                form.controls.dari_name.valid ||
+                form.controls.dari_name.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Name in Dari is required" | translate }}
+            </small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group mb-2">
+            <span for="name_pashto">{{ "Pashto" | translate }}</span>
+            <small class="text-danger">*</small>
+            <input
+              type="text"
+              id="name_pashto"
+              class="form-control"
+              formControlName="pashto_name"
+              placeholder="{{ 'Pashto' | translate }}"
+              name="name_pashto"
+            />
+            <small
+              [hidden]="
+                form.controls.pashto_name.valid ||
+                form.controls.pashto_name.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Name in Pashto is required" | translate }}
+            </small>
+          </div>
+        </div>
+        
+      </div>
+      <br>
+      <div class="row ml-0 mr-0 formOptions"  formGroupName="options">
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span>{{ "allow_public_edit" | translate }}</span>
+            <input type="checkbox" formControlName="allow_public_edit"/>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span>{{ "file_upload_required" | translate }}</span>
+            <input type="checkbox" formControlName="file_upload_required" />
+          </div>
+        </div>
+      </div><br>
+      <div class="row ml-0 mr-0">
+        <div class="col-md-6" *ngIf="processes.length">
+          <div class="form-group mb-2">
+            <span for="action">{{ "Actions" | translate }}</span>
+            <ng-select
+              [items]="processes"
+              bindLabel="english_name"
+              bindValue="id"
+              [multiple]="true"
+              placeholder="{{ 'Select actions' | translate }}"
+              formControlName="actions"
+            >
+              <ng-option
+                [value]="english_name"
+                [disabled]="processes.disabled"
+                *ngFor="let pro of processes"
+              >
+              </ng-option>
+            </ng-select>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span for="roles">{{ "Roles" | translate }}</span>
+            <small class="text-danger">*</small>
+            <ng-select
+              [items]="roles"
+              bindLabel="name"
+              bindValue="name"
+              [multiple]="true"
+              placeholder="{{ 'Select roles' | translate }}"
+              formControlName="roles"
+            >
+              <ng-option
+                [value]="id"
+                [disabled]="role.disabled"
+                *ngFor="let role of roles"
+              >
+              </ng-option>
+            </ng-select>
+            <small
+              [hidden]="
+                form.controls.roles.valid || form.controls.roles.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Roles is required" | translate }}
+            </small>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions right">
+       
+          <button
+            type="button"
+            class="btn btn-raised btn-warning mr-1"
+            (click)="close()"
+          >
+            {{ "Close" | translate }}
+            <app-icon [icon]="icons.close" class="mr-2"> </app-icon>
+          </button>
+        
+       
+          <button
+            type="submit"
+            class="btn btn-raised btn-primary"
+            [disabled]="form.invalid || !form.dirty || isSubmitting"
+          >
+            <app-icon
+              [icon]="formMode === 'create' ? icons.add : icons.edit"
+              class="mr-2"
+            >
+            </app-icon
+            >{{ getActionButtonText | translate }}
+          </button>
+        
+      </div>
+    </div>
+  </form>
+</div>

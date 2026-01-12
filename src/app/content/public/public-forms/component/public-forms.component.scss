@@ -1,0 +1,74 @@
+//temporary fonts
+@import url('https://fonts.googleapis.com/css2?family=Lateef&display=swap');
+
+#login h3,h4,h2,h1, label, .drops {
+    font-family: 'Lateef', cursive;
+    font-weight: 800;
+    font-size: 20px;
+    font-style: normal;
+  
+} 
+
+
+#login{
+    //  background-image: url("../../../../../assets/img/gallery/light-bg.jpg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-color: #39a3a0;
+  
+    .public-img {
+      padding: 0;
+      background: #f0f0f0;
+    }
+  
+    .login-btn {
+      .btn.btn-outline-primary {
+        &:hover {
+          a {
+            color: #fff;
+          }
+        }
+      }
+    }
+  
+    .recover-pass {
+      button.btn.btn-primary {
+        color: #fff !important;
+      }
+    }
+  
+    .forgot-password-option,
+    .remember-me {
+      a.text-decoration-none,
+      .custom-control-label {
+        font-size: 14px;
+      }
+    }
+    .innerLogo {
+      vertical-align: middle;
+      height: 100%;
+    }
+
+    .logo-class {
+      vertical-align: middle;
+      height: 50%;
+    }
+  }
+  .no-toggle.dropdown-toggle::after {
+    display: none;
+  }
+
+  #navbar{
+    border-bottom: 0.5px solid darkgray;
+  }
+  #navbardiv{
+    background-color: #40A5A2;
+  }
+
+  .padding-0{
+    padding-left: 0;
+  }
+  .padding-1{
+    padding-right: 0;
+  }
+  

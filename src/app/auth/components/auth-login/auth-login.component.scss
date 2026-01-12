@@ -1,0 +1,56 @@
+// Login Page
+
+#login {
+  background-image: url("../../../../assets/img/gallery/light-bg.jpg");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+
+  .login-img {
+    padding: 0;
+    background: #f0f0f0;
+  }
+
+  .login-btn {
+    .btn.btn-outline-primary {
+      &:hover {
+        a {
+          color: #fff;
+        }
+      }
+    }
+  }
+
+  .recover-pass {
+    button.btn.btn-primary {
+      color: #fff !important;
+    }
+  }
+
+  .forgot-password-option,
+  .remember-me {
+    a.text-decoration-none,
+    .custom-control-label {
+      font-size: 14px;
+    }
+  }
+  .nsia-vertical-img {
+    vertical-align: middle;
+    height: 100%;
+  }
+}
+.no-toggle.dropdown-toggle::after {
+  display: none;
+}
+
+label {
+  font-size: 15px;
+  font-family:  "Bahij Halvetica", "Helvetica Neue","Segoe UI", 'Roboto', Arial, sans-serif !important;
+  font-weight: 800;
+  font-style: bold;
+}
+.loginTitle{
+  font-size: 15px;
+  font-style: bolder;
+  font-family: "Bahij Halvetica", "Helvetica Neue", "Segoe UI", 'Roboto',  Arial, sans-serif !important;
+}
+

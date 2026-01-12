@@ -1,0 +1,167 @@
+<!-- General statistics -->
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/export-data.js"></script>
+<div class="row">
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <a [routerLink]="['/organizations']">
+            <div class="card" style="border: 1px solid rgb(214, 214, 214);">
+                <div class="card-body">
+                    <span class="text-muted">{{'Total Organizations' | translate}}</span>
+                    <br>
+                    <div class="metric-value d-inline-block">
+                        <h1 class="mb-1">
+                            <div class="fieldHeader">
+                                {{org_count}}
+                            </div>
+                        </h1>
+                    </div>
+                    <div class="metric-label d-inline-block float-right text-primary font-weight-bold">
+                        <span><i class="fa fa-fw fa-arrow-up"></i></span><span>1.86%</span>
+                    </div>
+                </div>
+                <div class="text-center" id="canvas1">
+                    <span><i class="fa fa-sitemap fa-5x mt-3"></i></span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <a [routerLink]="['/departments']">
+            <div class="card" style="border: 1px solid rgb(214, 214, 214);">
+                <div class="card-body">
+                    <span class="text-muted">{{'Total Departments' | translate}}</span>
+                    <br>
+                    <div class="metric-value d-inline-block">
+                        <h1 class="mb-1">
+                            <div class="fieldHeader">
+                                {{dep_count}}
+                            </div>
+                        </h1>
+                    </div>
+
+                    <div class="metric-label d-inline-block float-right text-primary font-weight-bold">
+                        <span><i class="fa fa-fw fa-arrow-up"></i></span><span>2.86%</span>
+                    </div>
+                </div>
+                <div class="text-center" id="canvas2">
+                    <i class="fa fa-building-o fa-5x mt-3" aria-hidden="true"></i>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <a [routerLink]="['/services']">
+            <div class="card" style="border: 1px solid rgb(214, 214, 214);">
+                <div class="card-body">
+                    <span class="text-muted">{{'Total Services' | translate}}</span>
+                    <br>
+                    <div class="metric-value d-inline-block">
+                        <h1 class="mb-1">
+                            <div class="fieldHeader">
+                                {{ser_count}}
+                            </div>
+                        </h1>
+                    </div>
+                    <div class="metric-label d-inline-block float-right text-primary font-weight-bold">
+                        <span><i class="fa fa-fw fa-arrow-up"></i></span>
+                        <span>4.66%</span>
+                    </div>
+                </div>
+                <div class="text-center" id="canvas3">
+                    <span><i class="fa fa-server fa-5x mt-3"></i></span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <a [routerLink]="['/forms']">
+            <div class="card" style="border: 1px solid rgb(214, 214, 214);">
+                <div class="card-body">
+
+                    <span class="text-muted">{{'Total Forms' | translate}}</span>
+                    <br>
+                    <div class="metric-value d-inline-block">
+                        <h1 class="mb-1">
+                            <div class="fieldHeader">
+                                {{form_count}}
+                            </div>
+                        </h1>
+                    </div>
+
+                    <div class="metric-label d-inline-block float-right text-primary font-weight-bold">
+                        <span><i class="fa fa-fw fa-arrow-up"></i></span>
+                        <span>5.00%</span>
+                    </div>
+                </div>
+                <div class="text-center" id="canvas4">
+                    <span><i class="fa fa-list-alt fa-5x mt-3"></i></span>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12 col-md-12 col-xl-12">
+        <!-- <div class="card-header">
+            {{"Services_form_Pie_Chart" | translate }}
+        </div> -->
+        <div class="card">
+            <div><p></p><br></div>
+            <span class="card-title">{{"Services form Pie Chart" | translate }}</span>
+            <div class="card-body">
+                <figure class="highcharts-figure">
+
+                    <div id="servicesPieChart" style="width:100%; height:400px;"></div>
+                </figure>
+                <!-- <h5 class="card-title text-center">Pie Chart - Browser market</h5> -->
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-12 col-md-12 col-xl-12">
+        <div class="card">
+            <div class="col-md-12 m-2">
+                <div class="form-group m-2">
+                    <p>{{ "Select form" | translate }}</p>
+                        <ng-select
+                        [(ngModel)]="selectedForm"
+                        [multiple]="false"
+                        [ngOptionHighlight]='true'
+                        placeholder="{{ 'Select form' | translate }}"
+                        (change)="setColumnChartDetails()"
+                    >
+                        <ng-option
+                        [value]="pieStatistic.form_id"
+                        *ngFor="let pieStatistic of pieStatistics"
+                        >
+                        {{
+                        _translate.currentLang == "en"
+                        ? pieStatistic.english_name
+                        : _translate.currentLang == "ps"
+                        ? pieStatistic.pashto_name
+                        : pieStatistic.dari_name
+                        }}
+                        </ng-option>
+                    </ng-select>
+                </div>
+                
+            </div>
+            
+
+            <br>
+            <span class="card-title">{{"Services form applications column chart" | translate }}</span>
+            <div class="card-body">
+                <figure class="highcharts-figure">
+                    <div id="applicationFormsColumnChart"></div>
+                    <p class="card-title text-center"></p>
+                </figure>
+                <button id="plain">Plain</button>
+                <button id="inverted">Inverted</button>
+                <button id="polar">Polar</button>
+            </div>
+        </div>
+    </div>
+
+    <ngx-spinner  [fullScreen] = "true"><p style="color: white" > {{"loading" | translate}} </p></ngx-spinner>
+</div>

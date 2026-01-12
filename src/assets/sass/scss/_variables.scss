@@ -1,0 +1,94 @@
+// Theme Colors
+$theme-colors: (
+  primary: #08a69b,
+  success: #0cc27e,
+  info: #1cbcd8,
+  warning: #ff8d60,
+  danger: #ff586b,
+  secondary: #282560,
+  light: #f8f9fa,
+  dark: #343a40,
+);
+
+// Spacing
+
+$spacer: 1.5rem;
+
+$spacers: (
+  0: 0,
+  1: (
+    $spacer * 0.25,
+  ),
+  2: (
+    $spacer * 0.5,
+  ),
+  3: $spacer,
+  4: (
+    $spacer * 1.5,
+  ),
+  5: (
+    $spacer * 3,
+  ),
+) !default;
+
+// Body
+$body-bg: #f5f7fa;
+$table-cell-padding: 1.125rem !default;
+$table-cell-padding-sm: 0.3rem !default;
+
+$table-color: $body-color !default;
+$table-bg: null !default;
+$table-accent-bg: $striped-bg-color !default; // table stripped
+$table-hover-color: $table-color !default;
+$table-hover-bg: $striped-bg-color-hover !default; // table hover
+$table-active-bg: $table-hover-bg !default;
+
+$table-border-width: $border-width !default;
+$table-border-color: $color-5-light-5x !default;
+
+$table-head-bg: #f9fbfd !default;
+$table-head-color: #869ab8 !default;
+
+// Fonts
+$font-family-sans-serif: "Montserrat", "Bahij Halvetica", "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif;
+$font-family-content: "Rubik", "Bahij Halvetica", "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif;
+$card-spacer-y: 1.5rem;
+$card-spacer-x: 1.5rem;
+
+$color-dark: $gray-900 !default;
+
+$font-size-base: 0.8rem !default;
+$font-size-root: 15px;
+$font-size-small: $font-size-base * 0.85;
+$grid-float-breakpoint: md;
+$grid-float-breakpoint-max: sm;
+// NGX-DATATABLE
+
+$datatable-header-color: $table-head-color !default;
+$datatable-header-font-size: $font-size-small !default;
+$datatable-header-font-weight: $font-weight-bold !default;
+
+$datatable-row-box-shadow: 0 0.25rem 0.5rem rgba($black, 0.03) !default;
+$datatable-row-wrapper-box-shadow: 2px 2px 0.35rem 0px rgba($color-dark, 0.35);
+$datatable-row-border-radius: $border-radius !default;
+$datatable-row-border-color: $table-border-color !default;
+$datatable-row-margin-bottom: 0.5rem !default;
+$datatable-row-padding-x: $table-cell-padding !default;
+$datatable-row-padding-y: $table-cell-padding !default;
+
+$datatable-sort-active-color: theme-color("primary") !default;
+$datatable-vertical-scroll-height: 480px !default;
+
+$datatable-pager-bg-color: theme-color("primary");
+$datatable-pager-color: theme-color("white");
+$datatable-pager--button-border-radius: 50%;
+$datatable-pager--button-height: 2rem;
+$datatable-pager--button-min-width: $datatable-pager--button-height;
+$datatable-pager--button-padding: 0.5rem;
+$datatable-pager--button-font-weight: $font-weight-normal;
+$datatable-pager--button-color: $gray-400;
+$datatable-pager--button-arrow-bg-color: $gray-200;
+
+$datatable-group-header-background: $gray-200;

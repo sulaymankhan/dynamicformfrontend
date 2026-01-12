@@ -1,0 +1,134 @@
+<div class="p-4">
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-body row">
+      <div *ngFor="let question of questions" 
+        
+        class="col-md-{{ question.column_width }}"
+        style="display: inline-block"
+      >
+        <app-application-field *ngIf="isVisible(question,form)"
+          [question]="question"
+          [form]="form"
+          [formValue]="formValue"
+          [centers] = "centers"
+          style="display: block"
+        >
+        </app-application-field>
+        <small class="text-danger" *ngIf="errors">
+           <span *ngIf="errors[question.name]">
+            {{errors[question.name][0]}}
+           </span>
+        </small>
+      </div>
+    </div>
+   
+
+    
+
+    <!-- is_center_required -->
+    <div class="row ml-0 mr-0 mt-1" *ngIf="is_center_required">
+      <h4 class="form-section p-1">
+        <span class="fieldHeader">
+          {{ "appointmentment details" | translate }}
+       </span>
+      </h4>
+
+      <!-- center -->
+      <div class="col col-md-12 col-lg-12 col-sm-12 fieldHeader">
+        {{"select center"|translate}}
+      </div>
+      <div class="col-md-12">
+        <div class="form-group mb-2">
+          <ng-select class="text-capitalize" 
+          [searchable]="true"
+          [value]="selectedCenterId" 
+          formControlName="center_id"
+          placeholder="{{ 'Select Centers' | translate }}" 
+          (change)="centerChange($event)">
+            <ng-option *ngFor="let c of centers" 
+            [value]="c.id"
+            >
+              {{
+              _translate.currentLang == "en"
+              ? c.english_name
+              : _translate.currentLang == "ps"
+              ? c.pashto_name
+              : c.dari_name
+              }}
+            </ng-option>
+          </ng-select>
+        </div>
+        <small [hidden]="
+                  form.controls.center_id.valid ||
+                  form.controls.center_id.untouched " class="text-danger">
+          {{ "center is required" | translate }}
+        </small>
+      </div>
+      <!-- appoint dates -->
+      <div class="col-md-12" *ngIf="appoints.length>0;">
+        <div class="row">
+          <div class="col col-md-12 col-lg-12 col-sm-12 fieldHeader">
+            {{"appointment date"|translate}}
+          </div>
+
+            <div class="col-md-3" *ngFor="let app of appoints">
+                <button type="button"
+                [ngClass]="getAppointmentDateClass(app.month)"
+                (click)="getselectedAppointmentTimes(app.month)">
+                    {{app.month}}
+                </button>
+            </div>
+        </div>
+    </div> 
+    
+
+    <!-- appointments slots -->
+    <div class="col-md-12" *ngIf="selectedMonthSlots.length>0;else noAppointmentError">
+      <div class="row">
+        <div class="col col-md-12 col-lg-12 col-sm-12 fieldHeader">
+          {{"appointment slot"|translate}}
+        </div>
+        <div class="col-md-3" *ngFor="let slot of selectedMonthSlots">
+          <button type="button" 
+            (click)="setAppointmentSlot(slot)"
+            [ngClass]="getSlotClass(slot.start)">
+            {{slot.appointment_date }}<br>
+            {{slot.label }}<br>
+            <span class="badge badge-success"> {{slot.number_of_appointments }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+     
+        <ng-template #noAppointmentError>
+            <div class="col-md-12 text-center">
+              <span class="text-danger"> {{appointmentErrorMessage}}</span>
+            </div>
+        </ng-template>
+    </div>
+
+    <div class="form-actions right">
+      <div class="row">
+        <div class="col-md-4"></div>
+        <div class="col-md-4">
+          <button type="submit" 
+          class="btn btn-raised btn-primary btn-block"
+          [disabled]="checkForSubmit()">
+            <app-icon
+              [icon]="formMode === 'create' ? icons.add : icons.edit"
+              class="mr-2">
+            </app-icon
+            >{{ getActionButtonText | translate }}
+          </button>
+        </div>
+        <div class="col-md-4"></div>
+      </div>
+    </div>
+
+    <div>
+      <li class="alert alert-danger" *ngIf="captchaError">
+        {{ captchaError }}
+      </li>
+    </div>
+  </form>
+</div>

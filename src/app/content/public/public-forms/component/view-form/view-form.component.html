@@ -1,0 +1,115 @@
+<div dir="rtl">
+
+<section id="login" style="padding-bottom: 50px">
+
+
+  <div >
+    <div class="row mt-3">
+      <div class="col-md-10"></div>
+      <div class="col-md-2">
+        <button class="btn btn-secondary btn-block" routerLink="/">
+          {{'back'|translate}}
+          <i class="fa fa-caret-left"></i>
+        </button>
+      </div>
+  
+    </div>
+    <div class="row text-left mt-2">
+    
+
+      <div class="col-md-12">
+    
+        <ng-container *ngIf="questions && questions.length; else loading">
+          <div class="card shadow-z-1 m-0">
+            <div class="card-header card-bordered pb-3">
+              <div class="row">
+                <div
+                  class="col-md-4 col-sm-12 m-auto"
+                  *ngIf="organization?.logo"
+                >
+                  <img
+                    class="img-thumbnail"
+                    style="height: 150px !important"
+                    width="150px"
+                    [lazyLoad]="
+                      _organization.imageEndpointUrl + organization?.logo
+                    "
+                  />
+                </div>
+                <div class="col-md-4 col-sm-12 text-center">
+                  <h2>
+                    {{
+                      _translate.currentLang == "en"
+                        ? organization?.english_name
+                        : _translate.currentLang == "ps"
+                        ? organization?.pashto_name
+                        : organization?.dari_name
+                    }}
+                  </h2>
+                  <h3>
+                    {{
+                      _translate.currentLang == "en"
+                        ? department?.english_name
+                        : _translate.currentLang == "ps"
+                        ? department?.pashto_name
+                        : department?.dari_name
+                    }}
+                  </h3>
+                  <h4 class="mt-3">
+                    
+                   {{
+                    _translate.currentLang == "en"
+                    ? form_info?.english_name
+                    : _translate.currentLang == "ps"
+                    ? form_info?.pashto_name
+                    : form_info?.dari_name
+                   }}
+                  </h4>
+                </div>
+                <div
+                  class="col-md-4 col-sm-12 m-auto text-right"
+                  *ngIf="department?.logo"
+                >
+                  <img
+                    class="img-thumbnail"
+                    style="height: 150px !important"
+                    width="150px"
+                    [lazyLoad]="
+                      _organization.imageEndpointUrl + department?.logo
+                    "
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <!-- ACTUAL FORM COMPONENT HERE -->
+              <app-application-form
+                *ngIf="questions"
+                [formMode]="'create'"
+                [questions]="questions"
+                (result)="addApplicationForm($event)"
+                [isSubmitting]="isSubmitting"
+                [errors]="error"
+                [is_center_required]="is_center_required"
+                [centers] = "centers"
+              ></app-application-form>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container>
+          <ng-template #loading>
+            <!-- APP LOADER COMPONERENT HERE -->
+            <app-loader
+              [template]="'table'"
+              [isLoading]="isLoading"
+              [count]="14"
+            ></app-loader>
+          </ng-template>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<ngx-spinner></ngx-spinner>

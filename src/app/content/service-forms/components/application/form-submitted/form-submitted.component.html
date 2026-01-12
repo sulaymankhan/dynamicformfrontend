@@ -1,0 +1,91 @@
+
+<section dir="{{direction}}">
+
+    <div class="" style="margin: 50px 50px 50px 50px;" style="padding-bottom: 50px;">
+        <div class="row text-left m-1">
+            <div class="col-md-12">
+ 
+                <ng-container>
+                    <div class="card shadow-z-1 m-0" style="padding-bottom: 250px;">
+                        <div class="card-header card-bordered pb-3">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-12 m-auto" *ngIf="organization?.logo">
+                                    <img class="img-thumbnail rounded-circle" style="height: 150px !important" width="150px"
+                                        [lazyLoad]="_organization.imageEndpointUrl + organization?.logo" />
+                                </div>
+                                <div class="col-md-4 col-sm-12 text-center">
+                                    <h3>
+                                        <span class="orgName">
+                                        {{
+                            _translate.currentLang == "en"
+                              ? organization?.english_name
+                              : _translate.currentLang == "ps"
+                              ? organization?.pashto_name
+                              : organization?.dari_name
+                          }}</span>
+                                    </h3>
+                                    <h4>
+                                        <span class="depName">
+                                        {{
+                            _translate.currentLang == "en"
+                              ? department?.english_name
+                              : _translate.currentLang == "ps"
+                              ? department?.pashto_name
+                              : department?.dari_name
+                          }}</span>
+                                    </h4>
+                                    <h2 class="mt-4">
+                                        {{ form_info?.name }}
+                                    </h2>
+                                </div>
+                                <div class="col-md-4 col-sm-12 m-auto text-right" *ngIf="department?.logo">
+                                    <img class="img-thumbnail rounded-circle" style="height: 150px !important" width="150px"
+                                        [lazyLoad]="_organization.imageEndpointUrl + department?.logo" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content mt-5">
+                            <div class="container"
+                                style=" text-align: center; width: 100%; height: auto; padding-top: 50px; border: 1px solid rgb(38, 71, 133);">
+                                <div class="row">
+                                    <div class="col-md-8"></div>
+                                    <div class="col-md-4">
+                                        <button class="btn btn-outline-info"
+                                        [routerLink]="['/public/forms/formsubmit/', formId]">
+                                         {{'Back to application' | translate}}
+                                         <i class="fa fa-arrow-left"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col-md-12 text-center">
+                                        <h1 style="color:green;"> <app-icon [icon]="icons.save" size="lg" class="mr-2">
+                                        </app-icon></h1>
+                                        <h2>{{'form submitted' | translate}}</h2>
+                                    </div>
+                                </div>
+                                <div class="row" style="padding-top: 20px;">
+                                    <div class="col-md-12">
+                                        <h3> {{ 'reference no' | translate}}</h3>
+                                        <h4>{{reference_no}}</h4>
+                                    </div>
+        
+                                </div>
+                                <div class="row mb-5" style="padding-top: 40px;">
+                                    <div class="col-md-4"></div>
+                                    <div class="col-md-4" style="text-align: center;">
+                                        <a class="btn btn-primary" target="_blank" *ngIf="formId=='602a478498787'" [href]="env.serverUrl+'/printPassport/'+reference_no"><i class="fa fa-print"></i> {{'Print Application' | translate}}</a>
+                                        <a class="btn btn-primary" target="_blank" *ngIf="formId!='602a478498787'" [href]="env.serverUrl+'/print/'+reference_no"><i class="fa fa-print"></i>{{'Print Application' | translate}}</a>
+                                    </div>
+                                    <div class="col-md-4"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                </ng-container>
+                <ng-template #loading>
+                    <app-loader [template]="'table'" [isLoading]="isLoading" [count]="14"></app-loader>
+                </ng-template>
+            </div>
+        </div>
+       </div>
+</section>

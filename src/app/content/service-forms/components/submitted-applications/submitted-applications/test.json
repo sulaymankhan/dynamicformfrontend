@@ -1,0 +1,11 @@
+<button
+type="button"
+
+[ngClass]="{'btn-info': p.application_order==currentStatus+1,
+            'btn-outline-danger':p.application_order <= currentStatus}"
+[disabled]="p.application_order != currentStatus+1 || p.application_order <= currentStatus"
+class="btn btn-outline-info btn-raised btn-block"
+(click)="actionhandler(p,ac)"
+>
+{{ac}}
+</button>

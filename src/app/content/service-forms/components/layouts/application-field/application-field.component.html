@@ -1,0 +1,432 @@
+<div [formGroup]="form">
+  <div class="form-group mb-2 styleClass">
+    <label for="{{ id }}" style="display: block"
+      >{{
+        _translate.currentLang == "en"
+          ? question.label_en
+          : _translate.currentLang == "ps"
+          ? question.label_ps
+          : question.label_fa
+      }}
+      <span [hidden]="!showRequired" class="text-danger font-small-3">*</span></label
+    >
+    <ng-container [ngSwitch]="question.type">
+      <!-- textbox field  -->
+      <ng-container *ngSwitchCase="'textBox'">
+        <input
+          type="text"
+          id="{{ id }}"
+          class="form-control"
+          [formControlName]="question.name"
+          (keydown)="handleKeyBoard($event,question.validations)"
+          placeholder="{{
+            _translate.currentLang == 'en'
+              ? question.label_en
+              : _translate.currentLang == 'ps'
+              ? question.label_ps
+              : question.label_fa
+          }}"
+        />
+      </ng-container>
+      <!-- textarea field  -->
+      <ng-container *ngSwitchCase="'textAreaBox'">
+        <textarea
+          id="{{ id }}"
+          rows="3"
+          class="form-control"
+          [formControlName]="question.name"
+          placeholder="{{
+            _translate.currentLang == 'en'
+              ? question.label_en
+              : _translate.currentLang == 'ps'
+              ? question.label_ps
+              : question.label_fa
+          }}"
+        ></textarea>
+      </ng-container>
+      <!-- radiobox field  -->
+      <ng-container *ngSwitchCase="'radioBox'">
+        <ul class="list-unstyled">
+          <li class="d-inline-block">
+            <div
+              class="radio radio-primary mr-2 float-left"
+              *ngFor="let opt of question.options; index as i"
+            >
+              <input
+                type="radio"
+                id="{{ id }}-{{ i }}"
+                [formControlName]="question.name"
+                [value]="opt.value"
+                class="custom-control-input"
+              />
+              <label for="{{ id }}-{{ i }}">{{
+                _translate.currentLang == "en"
+                  ? opt.label_en
+                  : _translate.currentLang == "ps"
+                  ? opt.label_ps
+                  : opt.label_fa
+              }}</label>
+            </div>
+          </li>
+        </ul>
+      </ng-container>
+      <!-- check box field  -->
+      <!-- <ng-container *ngSwitchCase="'checkBox'">
+        <ul class="list-unstyled">
+          <li class="d-inline-block">
+            <div class="checkbox mr-2">
+              <input
+                type="checkbox"
+                id="{{ id }}"
+                [formControlName]="question.name"
+                class="custom-control-input"
+              />
+              <label for="{{ id }}">{{
+                _translate.currentLang == "en"
+                  ? question.label_en
+                  : _translate.currentLang == "ps"
+                  ? question.label_ps
+                  : question.label_fa
+              }}</label>
+            </div>
+          </li>
+        </ul>
+      </ng-container> -->
+      <!-- select box multiple  -->
+      <ng-container *ngSwitchCase="'selectMultipleBox'">
+        <ng-select
+          [items]="question.options"
+          [multiple]="true"
+          [closeOnSelect]="false"
+          bindValue="value"
+          placeholder="{{
+            _translate.currentLang == 'en'
+              ? question.label_en
+              : _translate.currentLang == 'ps'
+              ? question.label_ps
+              : question.label_fa
+          }}"
+          [formControlName]="question.name"
+        >
+          <ng-template ng-label-tmp let-item="item">
+            {{
+              _translate.currentLang == "en"
+                ? item.label_en
+                : _translate.currentLang == "ps"
+                ? item.label_ps
+                : item.label_fa
+            }}
+          </ng-template>
+          <ng-template ng-option-tmp let-item="item">
+            {{
+              _translate.currentLang == "en"
+                ? item.label_en
+                : _translate.currentLang == "ps"
+                ? item.label_ps
+                : item.label_fa
+            }}
+          </ng-template>
+        </ng-select>
+      </ng-container>
+      <!-- radio button field  -->
+      <div
+        *ngSwitchCase="'radioButton'"
+        class="btn-group btn-group-justified btn-group-raised btn-group-toggle btn-block"
+        ngbRadioGroup
+        [formControlName]="question.name"
+      >
+        <ng-container *ngFor="let opt of question.options; index as i">
+          <label
+            ngbButtonLabel
+            class="btn btn-raised btn-outline-primary btn-sm"
+          >
+            <input ngbButton type="radio" [value]="opt.value" />
+            {{
+              _translate.currentLang == "en"
+                ? opt.label_en
+                : _translate.currentLang == "ps"
+                ? opt.label_ps
+                : opt.label_fa
+            }}
+          </label>
+        </ng-container>
+      </div>
+
+      <!-- select box single  -->
+      <ng-container *ngSwitchCase="'selectBox'" >
+        <ng-select
+          [items]="question.options"
+          class="text-capitalize"
+          bindValue="value"
+          [searchable]="true"
+          
+          placeholder="{{
+            _translate.currentLang == 'en'
+              ? question.label_en
+              : _translate.currentLang == 'ps'
+              ? question.label_ps
+              : question.label_fa
+          }}"
+          [formControlName]="question.name"
+        >
+          <ng-template ng-label-tmp let-item="item">
+            {{
+              _translate.currentLang == "en"
+                ? item.label_en
+                : _translate.currentLang == "ps"
+                ? item.label_ps
+                : item.label_fa
+            }}
+          </ng-template>
+          <ng-template ng-option-tmp let-item="item">
+            {{
+              _translate.currentLang == "en"
+                ? item.label_en
+                : _translate.currentLang == "ps"
+                ? item.label_ps
+                : item.label_fa
+            }}
+          </ng-template>
+        </ng-select>
+      </ng-container>
+
+      <!-- file upload single  -->
+      <ng-container *ngSwitchCase="'singleFileUpload'">
+        <div
+          [dropzone]="singleConfig"
+          class="dropzone dropzone-container"
+          message="Click or drag images here to upload"
+          [placeholder]="singleFilePlaceHolder"
+          (init)="onUploadInit($event)"
+          (error)="onUploadError($event)"
+          (success)="onUploadSuccess($event, 'single')"
+          (removedFile)="onRemove($event, 'single', $index)"
+        >
+          <div class="dz-message needsclick">
+            <app-icon [icon]="icons.cloudUpload" size="5x"></app-icon>
+
+            <h3 class="dropzone-msg-title mt-4">
+              {{ "Drop image here or Click to upload" | translate }}
+            </h3>
+          </div>
+          <div class="row" *ngIf="singleUplodedFile!=''">
+            <div class="column" *ngFor='let img of singleUplodedFile; let i = index'>
+              <img
+              [lazyLoad]="imageEndpointUrl(img)"
+            />
+            <br>
+            <a (click)="removeImage(i,'single')" class="btn btn-xs btn-danger font-small-3 deleteUploaded">{{"Delete" | translate}}</a>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      <!-- file upload field multiple  -->
+      <ng-container *ngSwitchCase="'multipleFileUpload'">
+        <div
+          [dropzone]="multipleConfig"
+          class="dropzone dropzone-container"
+          message="Click or drag images here to upload"
+          (init)="onUploadInit($event)"
+          (error)="onUploadError($event)"
+          (success)="onUploadSuccess($event, 'multiple')"
+          (removedFile)="onRemove($event, 'multiple')"
+        >
+          <div class="dz-message needsclick">
+            <app-icon [icon]="icons.cloudUpload" size="5x"></app-icon>
+
+            <h3 class="dropzone-msg-title mt-4">
+              {{ "Drop image here or Click to upload" | translate }}
+            </h3>
+          </div>
+          <div class="row">
+            <div class="column" *ngFor='let img of multipleUplodedFile; let i = index'>
+              <img
+              [lazyLoad]="imageEndpointUrl(img)"
+              />
+              <br>
+              <a (click)="removeImage(i,'multiple')" class="btn btn-xs btn-danger rounded-0 deleteUploaded">{{"Delete" | translate}}</a>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- date box field  -->
+      <ng-container *ngSwitchCase="'dateBox'">
+        <div class="row">
+          <div
+            class="col-md-8"
+            [ngClass]="{
+              'padding-R': getPadding(_translate.currentLang),
+              'padding-L': !getPadding(_translate.currentLang)
+            }"
+          >
+          
+            <local-datepicker
+              class="datepicker"
+              [question]="question"
+              [form]="form"
+              [dateType]="'l'"
+              *ngIf="dateType == 'local'"
+            >
+            </local-datepicker>
+            <local-datepicker
+              class="datepicker"
+              [question]="question"
+              [form]="form"
+              [dateType]="'g'"
+              *ngIf="dateType == 'gregorian'"
+            >
+            </local-datepicker>
+          </div>
+          <div
+            class="col-md-4"
+            [ngClass]="{
+              'padding-R': getPadding(_translate.currentLang),
+              'padding-L': !getPadding(_translate.currentLang)
+            }"
+          >
+            <div
+              class="btn-group btn-block mt-4"
+              role="group"
+              aria-label="Basic outlined"
+            >
+              <button
+                type="button"
+                class="btn btn-outline-primary dateButton text-muted"
+                [ngClass]="{ active: dateType == 'local' }"
+                (click)="changeDateType('local')"
+              >
+                {{ "local_date" | translate }}
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary dateButton text-muted"
+                [ngClass]="{ active: dateType == 'gregorian' }"
+                (click)="changeDateType('gregorian')"
+              >
+                {{ "gregorian_date" | translate }}
+              </button>
+            </div>
+          </div>
+     
+        </div>
+      </ng-container>
+
+      <ng-container *ngSwitchCase="'shamsiDateBox'">
+        <local-datepicker
+        class="datepicker"
+        [question]="question"
+        [form]="form"
+        [formValue]="formValue"
+        >
+      </local-datepicker>
+      </ng-container>
+
+        <ng-container *ngSwitchCase="'gregorianDateBox'">
+          <gregorian-datepicker
+          class="datepicker"
+          [question]="question"
+          [form]="form"
+          [formValue]="formValue"
+        >
+        </gregorian-datepicker>
+      </ng-container>
+      
+      <!-- province  -->
+
+      <ng-container *ngSwitchCase="'afgProvincesAutoCompleteSelectBox'">
+        <app-country-province [question]="question"  [formValue]="formValue"  [form]="form">
+        </app-country-province>
+      </ng-container> 
+
+
+      <!--the center - appointment field-->
+    <ng-container *ngSwitchCase="'center'">
+      <app-center-appointment
+        [question]="question"
+        [form]="form"
+        [centers]="centers"
+      ></app-center-appointment>
+    </ng-container>
+
+
+         <!-- CHECK BOX SINGLE & MULTIPLE -->
+    <ng-container *ngSwitchCase="'imageCropper'">
+        <div class="row">
+          <div class="col-md-8">
+            <ng-template ng-label-tmp let-item="item">
+              {{
+                _translate.currentLang == "en"
+                  ? item.label_en
+                  : _translate.currentLang == "ps"
+                  ? item.label_ps
+                  : item.label_fa
+              }}
+            </ng-template>
+            <input type="file" (change)="fileChangeEvent($event)" />
+            <image-cropper
+              [imageChangedEvent]="imageChangedEvent"
+              [maintainAspectRatio]="true"
+              [aspectRatio]="4 / 4.5"
+              format="png"
+              [formValue]="formValue"
+              (imageCropped)="imageCropped($event,question.name)"
+              (imageLoaded)="imageLoaded()"
+              (cropperReady)="cropperReady()"
+              (loadImageFailed)="loadImageFailed()"
+          ></image-cropper>
+               <input
+                type="hidden"
+                class="form-control"
+                [value]="croppedImage"
+                [formControlName]="question.name"
+                placeholder="{{
+                  _translate.currentLang == 'en'
+                    ? question.label_en
+                    : _translate.currentLang == 'ps'
+                    ? question.label_ps
+                    : question.label_fa
+                }}"
+              />
+          </div>
+          <div class="col-md-4">
+            <h4>{{"image_sample"|translate}}</h4>
+            <img [src]="croppedImage" *ngIf="croppedImage" width="100%" />
+          </div>
+        </div>
+       
+     
+      
+      </ng-container> 
+
+      <!-- CHECK BOX SINGLE & MULTIPLE -->
+      <ng-container *ngSwitchCase="'checkBox'">
+          <app-multiple-checkboxes [question]="question" [formValue]="formValue" [form]="form"></app-multiple-checkboxes>
+      </ng-container> 
+      
+    
+
+      <!-- instruction field  -->
+
+      <ng-container *ngSwitchCase="'instruction'" dir="direction()">
+        <div
+          [innerHTML]="
+            _translate.currentLang == 'en'
+              ? question.options[0]
+              : _translate.currentLang == 'fa'
+              ? question.options[2]
+              : question.options[1]
+          "
+        ></div>
+        <hr />
+      </ng-container>
+
+  
+    </ng-container>
+
+    <small [hidden]="isValid()" class="text-danger">
+      {{ errorMsg }}
+    </small>
+    <small> </small>
+  </div>
+</div>

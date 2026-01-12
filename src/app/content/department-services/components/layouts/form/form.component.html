@@ -1,0 +1,95 @@
+<div class="modal-body">
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-body">
+      <h5 class="form-section p-1">
+        <app-icon [icon]="icons.contact" class="mr-2"></app-icon>
+        <span class="fieldHeader">
+          {{ "Name" | translate }} & {{ "Service type" | translate }}
+        </span>
+      </h5>
+
+      
+      <div class="col-md-12">
+        <div class="form-group row">
+          <span class="col-md-3 label-control" for="projectinput1"
+            >{{ "Name" | translate }}:
+          </span>
+          <div class="col-md-9">
+            <input
+              type="text"
+              id="name"
+              class="form-control"
+              formControlName="name"
+              placeholder="{{ 'Name' | translate }}"
+              name="name"
+            />
+            <small
+              [hidden]="
+                form.controls.name.valid || form.controls.name.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Name is required" | translate }}
+            </small>
+          </div>
+        </div>
+        <div class="form-group row">
+          <span class="col-md-3 label-control" for="projectinput2"
+            >{{ "Service type" | translate }}:
+          </span>
+          <div class="col-md-9">
+            <ng-select
+              [items]="types"
+              [searchable]="true"
+              bindValue="value"
+              placeholder="{{ 'Service type' | translate }}"
+              formControlName="type"
+            >
+              <ng-template ng-label-tmp let-item="item">
+                {{ item.value | translate }}
+              </ng-template>
+              <ng-template ng-option-tmp let-item="item">
+                {{ item.value | translate }}
+              </ng-template>
+            </ng-select>
+            <small
+              [hidden]="
+                form.controls.type.valid || form.controls.type.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Service type is required" | translate }}
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions right">
+      <button
+        type="submit"
+        class="btn btn-raised btn-primary mr-1"
+        [disabled]="form.invalid || !form.dirty || isSubmitting"
+      >
+        <app-icon
+          [icon]="formMode === 'create' ? icons.add : icons.edit"
+          class="mr-2"
+        >
+        </app-icon
+        >{{ getActionButtonText | translate }}
+      </button>
+
+      <button
+      type="button"
+      class="btn btn-raised btn-danger ml-1"
+      (click)="close()"
+    >
+      <app-icon
+        [icon]=" icons.close "
+        class="mr-2"
+      >
+      </app-icon
+      >{{ 'Close' | translate }}
+    </button>
+    </div>
+  </form>
+</div>

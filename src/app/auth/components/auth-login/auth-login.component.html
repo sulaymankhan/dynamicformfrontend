@@ -1,0 +1,156 @@
+<!--Login Page Starts-->
+<section id="login">
+  <div class="container-fluid">
+    <div class="row full-height-vh m-0">
+      <div class="col-12 d-flex align-items-center justify-content-center">
+        <div class="card">
+          <div class="card-content">
+            <div class="card-body login-img">
+              <form
+                (ngSubmit)="login(form)"
+                [formGroup]="form"
+                class="cozy"
+                novalidate
+              >
+                <div class="row m-0">
+                  <div
+                    class="col-lg-6 d-lg-block d-none py-2 px-3 text-center align-middle"
+                  >
+                    <img
+                      src="../../assets/img/logos/mofa.png"
+                      alt=""
+                      class="img-fluid nsia-vertical-img"
+                      width="400"
+                      height="230"
+                    />
+                  </div>
+                  <div class="col-lg-6 col-md-12 bg-white px-4 pt-3">
+                    <h1 class="loginTitle card-title mb-2 text-center" style="font-style: bolder;">{{ "Login" | translate }}</h1>
+                    <p class="loginTitle card-text mb-3 text-center">
+                      {{ "Login-welcome-message" | translate }}
+                    </p>
+
+                    <ngb-alert
+                    type="danger"
+                    [dismissible]="false"
+                    *ngIf="error"
+                  >
+                    <strong>
+                      {{ error | translate }}
+                    </strong> 
+                  </ngb-alert>
+
+                    <fieldset class="form-group">
+                      <span for="username">{{ "Username" | translate }}</span>
+                      <input
+                        type="text"
+                        formControlName="username"
+                        class="form-control"
+                        id="username"
+                        placeholder="{{ 'Enter Username' | translate }}"
+                      />
+                      <small
+                        [hidden]="
+                          form.controls.username.valid ||
+                          form.controls.username.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "Username is required" | translate }}
+                      </small>
+                    
+                    </fieldset>
+                    <fieldset class="form-group">
+                      <span for="password">{{ "Password" | translate }}</span>
+                      <input
+                        type="password"
+                        formControlName="password"
+                        class="form-control"
+                        id="password"
+                        placeholder="{{ 'Enter Password' | translate }}"
+                      />
+                      <small
+                        [hidden]="
+                          form.controls.password.valid ||
+                          form.controls.password.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "Password is required" | translate }}
+                      </small>
+                    </fieldset>
+                    <div class="d-flex justify-content-between mt-2">
+                      <div class="remember-me"></div>
+                      <div class="forgot-password-option">
+                        <a
+                          [routerLink]="['/forgot-password']"
+                          class="text-decoration-none text-primary"
+                          >{{ "Forgot Password" | translate }}</a
+                        >
+                      </div>
+                    </div>
+                    <div class="fg-actions d-flex justify-content-between mt-2">
+                      <div class="login-btn"></div>
+                      <div class="recover-pass">
+                        <button
+                          class="btn btn-raised mr-1 shadow-z-2 btn-primary"
+                          type="submit"
+                          [disabled]="form.invalid"
+                        >
+                          {{ "Login" | translate }}
+                        </button>
+                      </div>
+                    </div>
+                
+                    <hr class="m-0" />
+                    <div class="d-flex justify-content-between mt-0">
+                      <div class="option-login"></div>
+                      <div class="social-login-options">
+                        <ul class="navbar-nav">
+                          <li class="nav-item" ngbDropdown>
+                            <a
+                              class="nav-link position-relative no-toggle"
+                              id="dropdownLang"
+                              ngbDropdownToggle
+                            >
+                              <img
+                                [src]="selectedLanguage.flagUrl"
+                                alt="English"
+                                class="langimg"
+                              />
+                              <span>{{ selectedLanguage.lang }}</span>
+                            </a>
+                            <div
+                              ngbDropdownMenu
+                              aria-labelledby="dropdownLang"
+                              class="dropdownLang text-left"
+                            >
+                              <a
+                                class="dropdown-item py-1 lang"
+                                href="javascript:;"
+                                *ngFor="let lang of languages"
+                                (click)="changeLanguage(lang)"
+                              >
+                                <img
+                                  [src]="lang.flagUrl"
+                                  alt="English"
+                                  class="langimg"
+                                />
+                                <span>{{ lang.lang }}</span>
+                              </a>
+                            </div>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--Login Page Ends-->

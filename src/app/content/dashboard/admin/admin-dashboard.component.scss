@@ -1,0 +1,43 @@
+.card {
+    margin: 2% 0%;
+    font-family: "Bahij Halvetica", Courier, monospace;
+    width: auto;
+}
+
+#canvas1,
+#canvas2,
+#canvas3,
+#canvas4 {
+    display: inline-block;
+    width: 100%;
+    height: 100px;
+    vertical-align: top;
+    background-color: rgb(76, 201, 206);
+    color: rgb(222, 233, 240);
+    border: 1px solid rgb(214, 214, 214);
+}
+
+.fieldHeader {
+    font-family: "Bahij Halvetica";
+    font-weight: bold;
+    font-size: 12x;
+    padding: 5px;
+}
+
+.card-title{
+    text-align: center;
+    font-family: "Bahij Halvetica";
+    font-weight: bold;
+    font-size: 12x;
+    padding:5px;
+}
+
+
+.fieldHeader{
+    font-family: "Bahij Halvetica";
+    font-weight: bold;
+    font-size: 12x;
+    padding:5px;
+  }
+
+  

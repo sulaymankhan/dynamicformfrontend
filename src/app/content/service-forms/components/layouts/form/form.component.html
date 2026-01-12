@@ -1,0 +1,168 @@
+<div class="modal-body">
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-body">
+      <h5 class="form-section p-1">
+        <app-icon [icon]="icons.language" class="mr-2"></app-icon>
+        <span class="fieldHeader">
+          {{ "Name" | translate }}
+        </span>
+      </h5>
+      <div class="row ml-0 mr-0">
+        <div class="col-md-12">
+          <div class="form-group mb-2">
+            <span for="name">{{ "Name English" | translate }}</span>
+            <input
+              type="text"
+              id="english_name"
+              class="form-control"
+              formControlName="english_name"
+              placeholder="{{ 'Name English' | translate }}"
+              name="english_name"
+            />
+            <small
+              [hidden]="
+                form.controls.english_name.valid ||
+                form.controls.english_name.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Name in English is required" | translate }}
+            </small>
+            <small class="text-danger" *ngIf="error">
+              {{ error.english_name[0] | translate }}
+            </small>
+          </div>
+        </div>
+      </div>
+      <div class="row ml-0 mr-0">
+        <div class="col-md-12">
+          <div class="form-group mb-2">
+            <span for="name">{{ "Name Dari" | translate }}</span>
+            <input
+              type="text"
+              id="dari_name"
+              class="form-control"
+              formControlName="dari_name"
+              placeholder="{{ 'Name Dari' | translate }}"
+              name="dari_name"
+            />
+            <small
+              [hidden]="
+                form.controls.dari_name.valid ||
+                form.controls.dari_name.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Name in Dari is required" | translate }}
+            </small>
+            <small class="text-danger" *ngIf="error">
+              {{ error.dari_name[0] | translate }}
+            </small>
+          </div>
+        </div>
+      </div>
+      <div class="row ml-0 mr-0">
+        <div class="col-md-12">
+          <div class="form-group mb-2">
+            <span for="name">{{ "Name Pashto" | translate }}</span>
+            <input
+              type="text"
+              id="pashto_name"
+              class="form-control"
+              formControlName="pashto_name"
+              placeholder="{{ 'Name Pashto' | translate }}"
+              name="pashto_name"
+            />
+            <small
+              [hidden]="
+                form.controls.pashto_name.valid ||
+                form.controls.pashto_name.untouched
+              "
+              class="text-danger"
+            >
+              {{ "Name in Pashto is required" | translate }}
+            </small>
+            <small class="text-danger" *ngIf="error">
+              {{ error.pashto_name[0] | translate }}
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <div class="row ml-0 mr-0">
+        <div class="col-md-6">
+          <div class="form-group mb-2">
+            <span for="name">{{ "Is Center Required" | translate }}</span>
+
+            <ng-select
+              class="text-capitalize"
+              [searchable]="true"
+              [(ngModel)]="is_center_required_status"
+              placeholder="{{ 'Is Center Required' | translate }}"
+              formControlName="is_center_required"
+              (change)="changeToggle($event)"
+            >
+              <ng-option
+              *ngFor="let creq of center_required"
+              [value]="creq.value"
+              >
+                {{
+                  _translate.currentLang == "en"
+                    ? creq.english_name
+                    : _translate.currentLang == "ps"
+                    ? creq.pashto_name
+                    : creq.dari_name
+                }}
+              </ng-option>
+            </ng-select>
+          </div>
+        </div>
+        <div class="col-md-6" *ngIf="showCenters">
+          <div class="form-group mb-2">
+            <span for="name">{{ "Select Centers" | translate }}</span>
+            <ng-select
+              [multiple]="true"
+              class="text-capitalize"
+              [searchable]="true"
+              placeholder="{{ 'Select Centers' | translate }}"
+              formControlName="centers"
+            >
+              <ng-option *ngFor="let c of centers" [value]="c.id">
+                {{
+                  _translate.currentLang == "en"
+                    ? c.english_name
+                    : _translate.currentLang == "ps"
+                    ? c.pashto_name
+                    : c.dari_name
+                }}
+              </ng-option>
+            </ng-select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-group text-right mt-4">
+      <button
+        type="submit"
+        class="btn btn-raised btn-primary mr-1"
+        [disabled]="form.invalid || !form.dirty || isSubmitting"
+      >
+        <app-icon
+          [icon]="formMode === 'create' ? icons.add : icons.edit"
+          class="mr-2"
+        >
+        </app-icon
+        >{{ getActionButtonText | translate }}
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-raised btn-danger ml-1"
+        (click)="close()"
+      >
+        <app-icon [icon]="icons.close" class="mr-2"> </app-icon
+        >{{ "Close" | translate }}
+      </button>
+    </div>
+  </form>
+</div>

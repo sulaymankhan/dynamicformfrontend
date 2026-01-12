@@ -1,0 +1,220 @@
+<!-- <app-breadcrum [items]="breadcrum" class="no-margin"></app-breadcrum> -->
+
+<app-page-header>
+  <ng-container page-tools>
+    <ul class="nav">
+      <li class="nav-item mr-2">
+        <a
+          href=""
+          class="btn btn-secondary btn-raised"
+          [routerLink]="['../', 'list']"
+
+        >
+        
+          <app-icon [icon]="icons.user" class="mr-1"></app-icon>
+          {{ "User list" | translate }}
+        </a>
+      </li>
+      <li class="nav-item mr-2">
+        <button
+          type="button"
+          class="btn btn-secondary btn-raised"
+          [routerLink]="['/roles','list']"
+          >
+          <app-icon [icon]="icons.add" class="mr-1"></app-icon>
+          {{ "Role List" | translate }}
+        </button>
+      </li>
+
+      <li class="nav-item">
+        <button class="btn btn-round btn-secondary btn-raised">
+          <app-icon [icon]="icons.excel" size="1x"></app-icon>
+        </button>
+      </li>
+    </ul>
+  </ng-container>
+</app-page-header>
+
+<!-- Basic form layout section start -->
+<section id="horizontal-form-layouts">
+  <div class="row text-left">
+    <div class="col-md-12">
+      <div class="card shadow-z-1">
+        <div class="card-header card-bordered pb-3">
+          <div style="background-color: #282560;height: 40px;margin-top: 12px !important;text-align: center" class="mb-2 w-100 d-inline-block text-center font-weight-normal"> 
+            <h2></h2>
+            <h5 class="card-title" id="horz-layout-basic">
+              <span style="color: white;" for="name">{{ "Role" | translate }}</span>
+            </h5>
+          </div>
+        </div>
+        
+        <div class="card-content">
+          <div class="px-3">
+            <form class="form" [formGroup]="roleForm" (ngSubmit)="submit()">
+              <div class="form-body">
+                <div class="row ml-0 mr-0">
+                  <div class="col-md-6">
+                    <div class="form-group mb-1">
+                      <span for="name">{{ "Name" | translate }}</span>
+                      <span class="text-danger">* </span>
+                      <input
+                        type="text"
+                        id="name"
+                        class="form-control"
+                        formControlName="name"
+                        [(ngModel)]="roleName"
+                        placeholder="{{ 'Name' | translate }}"
+                        name="name"
+                      />
+                      <small
+                        [hidden]="
+                          roleForm.controls.name.valid ||
+                          roleForm.controls.name.untouched
+                        "
+                        class="text-danger"
+                      >
+                        {{ "Name is required" | translate }}
+                      </small>
+                      <small *ngIf="error" class="text-danger">
+                        {{ error.errors.name }}
+                      </small>
+                    </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group mb-2">
+                        <span for="name">{{ "Select organization" | translate }}</span>
+                      <span class="text-danger">* </span>
+                        <ng-select
+                         
+
+                          [multiple]="false"
+                          placeholder="{{ 'Select organization' | translate }}"
+                          formControlName="org_id"
+                        >
+                          <ng-option
+                            [value]="organization.id"
+                            [disabled]="organization.disabled"
+                            *ngFor="let organization of organizations"
+                          >
+                          {{
+                            _translate.currentLang == "en"
+                            ? organization.english_name
+                            : _translate.currentLang == "ps"
+                            ? organization.pashto_name
+                            : organization.dari_name
+                            }}
+                          </ng-option>
+                        </ng-select>
+                          <small
+                          [hidden]="
+                            roleForm.controls.org_id.valid ||
+                            roleForm.controls.org_id.untouched
+                          "
+                          class="text-danger"
+                        >
+                          {{ "Organization is required" | translate }}
+                        </small>
+                        <small *ngIf="error" class="text-danger">
+                          {{ error.errors.org_id }}
+                        </small>
+                      </div>
+                    </div>
+                  <div class="col-md-12">
+                    <div style="background-color: #282560;height: 40px;  text-align: center" class="mb-2 w-100 d-inline-block text-center font-weight-normal"> 
+                      <h2></h2>
+                      <h5 class="card-title" id="horz-layout-basic">
+                        <span style="color: white;" for="name">{{ "PermissionsCatergories" | translate }}</span>
+                      </h5>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-4">
+                        <ul class="list-group pr-0">
+                          <li
+                            class="list-group-item justify-content-between"
+                            *ngFor="let pg of permissions"
+                          >
+                            <button
+                              type="button"
+                              (click)="getselectedCategoryPermissions(pg.module_name)"
+                              class="btn btn-outline-info btn-block rounded-0"
+                              [ngClass]="{ 'active': pg.module_name == activeButton }"
+                            >
+                              {{
+                                pg.module_name | translate
+                              }}
+                            </button>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="col-md-8">
+                         <div>
+                          <ul class="list-group pr-0">
+                            <li
+                              class="list-group-item justify-content-between"
+                              *ngFor="let p of modulePermissions; let i = index"
+                              id="currentSelectedModule"
+                            >
+                              <label class="badge badge-primary m-1">
+                                <input type="checkbox" class="m-1" [checked]="selectedPermessions.includes(p.name) "
+                                (change)="onPermissionChange(p, $event.target.checked)" />
+                                {{
+                                  _translate.currentLang == "en"
+                                    ?  p.description.englishName
+                                    : _translate.currentLang == "ps"
+                                    ?   p.description.pashtoName
+                                    :  p.description.dariName
+                                }}
+                              </label>
+                              <h6>
+                                <small class="permissionDescription">
+                                  <span>
+
+                                    {{
+                                      _translate.currentLang == "en"
+                                      ?  p.description.englishDescription
+                                      : _translate.currentLang == "ps"
+                                      ?  p.description.pasthoDescription
+                                      :  p.description.dariDescription  
+                                    }}
+                                  </span>
+                                </small>
+                              </h6>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-actions right">
+                  <button
+                    type="submit"
+                    class="btn btn-raised btn-primary"
+                    [disabled]="isDisabledSubmit()"
+                  >
+                    <app-icon
+                      [icon]="formMode === 'create' ? icons.add : icons.edit"
+                      class="mr-2"
+                    >
+                    </app-icon
+                    >{{ getActionButtonText | translate }}
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- <div>
+            <ul class="list-group" *ngIf="error">
+              <li class="list-group-item">{{ error.message }}</li>
+              <li class="list-group-item list-group-item-danger">
+                {{ error | json }}
+              </li>
+            </ul>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
